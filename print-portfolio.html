@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelsan Meher — Data Analyst Portfolio (Print)</title>
+<style>
+  :root{
+    --ink:#101820;
+    --muted:#54636f;
+    --line:#d6dee4;
+    --accent:#0f766e;
+    --accent-soft:#e6f4f1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#eef1f3}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    color:var(--ink);line-height:1.45;font-size:10pt;
+    background:#fff;
+  }
+  .page{
+    width:210mm;min-height:297mm;margin:18px auto;background:#fff;
+    padding:15mm 16mm 14mm;position:relative;
+    box-shadow:0 2px 18px rgba(16,24,32,.12);
+  }
+  .mono{font-family:"Cascadia Code",Consolas,monospace}
+
+  /* Header */
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+  .ident{display:flex;align-items:center;gap:12px;min-width:0}
+  .avatar{width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+  h1{font-size:23pt;letter-spacing:-.02em;line-height:1.05}
+  .role{color:var(--accent);font-weight:600;font-size:10.5pt;margin-top:4px;letter-spacing:.02em}
+  .contact{text-align:right;font-size:8.4pt;color:var(--muted);line-height:1.6;white-space:nowrap}
+  .contact a{color:var(--muted);text-decoration:none}
+
+  .summary{margin-top:12px;font-size:9.6pt;color:#2c3a45}
+  .summary strong{color:var(--ink)}
+
+  .kv{display:flex;gap:8px;margin-top:9px;font-size:8.6pt;flex-wrap:wrap}
+  .pill{border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:#33424d;background:#fafcfd}
+
+  h2{
+    font-size:11pt;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);
+    margin:12px 0 7px;padding-bottom:4px;border-bottom:1px solid var(--line);
+  }
+  h3{font-size:10pt;margin-bottom:2px}
+  .meta{font-size:8.2pt;color:var(--muted);margin-bottom:3px}
+  p{font-size:9.3pt}
+
+  .project{display:grid;grid-template-columns:1fr auto;gap:14px;padding:5px 0;border-bottom:1px solid #edf1f3}
+  .project:last-child{border-bottom:0}
+  .project p{font-size:9.1pt;color:#33424d}
+  .nums{display:flex;gap:16px;align-items:center}
+  .num{text-align:right;min-width:62px}
+  .num b{display:block;font-size:12pt;letter-spacing:-.01em;color:var(--accent)}
+  .num span{font-size:7.4pt;color:var(--muted);display:block;line-height:1.25;max-width:80px}
+
+  .case{padding:8px 0;border-bottom:1px solid #edf1f3}
+  .case:last-child{border-bottom:0}
+  .case-grid{display:grid;grid-template-columns:auto 1fr;gap:12px}
+  .case-num{font-size:20pt;font-weight:700;color:#cfe0dc;line-height:1}
+  .case p{font-size:9pt;color:#33424d;margin-top:3px}
+  .case p b{color:var(--ink)}
+  .caveat{font-size:8.3pt;color:var(--muted);font-style:italic;margin-top:3px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  table{width:100%;border-collapse:collapse;font-size:8.8pt}
+  th{text-align:left;font-size:7.8pt;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--ink);padding:4px 6px 4px 0}
+  td{padding:4px 6px 4px 0;border-bottom:1px solid #edf1f3;vertical-align:top}
+  td:first-child{font-weight:600;white-space:nowrap}
+
+  ul{list-style:none;font-size:9pt;color:#33424d}
+  ul li{padding-left:12px;position:relative;margin-bottom:4px}
+  ul li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+  .deliver-label{font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .price-box{margin-top:12px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:#fafcfd}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 16px;margin-top:5px}
+  .price-grid div{display:flex;justify-content:space-between;gap:8px;font-size:8.4pt;border-bottom:1px solid #edf1f3;padding-bottom:3px}
+  .price-grid b{font-weight:600}
+  .price-grid span{color:var(--accent);white-space:nowrap;font-family:"Cascadia Code",Consolas,monospace;font-size:8pt}
+
+  .footer{
+    position:absolute;bottom:8mm;left:16mm;right:16mm;
+    display:flex;justify-content:space-between;
+    font-size:7.6pt;color:var(--muted);border-top:1px solid var(--line);padding-top:5px;
+  }
+
+  .print-btn{
+    position:fixed;top:16px;right:16px;z-index:10;
+    background:var(--accent);color:#fff;border:0;border-radius:8px;
+    padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;
+    box-shadow:0 6px 18px rgba(15,118,110,.3);
+  }
+  .print-btn:hover{background:#0b5e57}
+
+  @page{size:A4;margin:0}
+  @media print{
+    html{background:#fff}
+    .page{margin:0;box-shadow:none;width:auto;min-height:auto;padding:13mm 15mm 12mm}
+    .print-btn{display:none}
+    .page-break{page-break-before:always}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <div class="top">
+    <div class="ident">
+      <img class="avatar" src="assets/nelsan.jpg" alt="Nelsan Meher">
+      <div>
+        <h1>Nelsan Meher</h1>
+        <div class="role">Data Analyst · Excel · Power BI · Tableau · SQL · Python</div>
+      </div>
+    </div>
+    <div class="contact">
+      Nuapada, Odisha, India<br>
+      <a href="tel:+917847039844">+91 78470 39844 · WhatsApp</a><br>
+      <a href="mailto:nelson.mhr27@gmail.com">nelson.mhr27@gmail.com</a><br>
+      <a href="https://linkedin.com/in/nelsan-analyst">linkedin.com/in/nelsan-analyst</a><br>
+      <a href="https://github.com/nelscore">github.com/nelscore</a>
+    </div>
+  </div>
+
+  <p class="summary" style="margin-top:10px">
+    Computer science graduate with three end-to-end analytics projects on real, public datasets.
+    I work from the decision backwards: confirm the question and metric definitions, analyse in SQL and Python,
+    then deliver a dashboard and a short plain-English summary. <strong>Available for freelance dashboard and
+    analysis projects.</strong>
+  </p>
+
+  <div class="kv">
+    <span class="pill">SQL (SQLite, MySQL)</span>
+    <span class="pill">Python (pandas, scikit-learn)</span>
+    <span class="pill">Power BI + DAX</span>
+    <span class="pill">Tableau</span>
+    <span class="pill">Excel dashboards</span>
+    <span class="pill">Data cleaning</span>
+    <span class="pill">KPI reporting</span>
+    <span class="pill">Git</span>
+  </div>
+
+  <h2>Selected projects</h2>
+
+  <div class="project">
+    <div>
+      <h3>Retail profitability — 304 loss-making products hidden in the totals</h3>
+      <div class="meta">Tableau Superstore sample · Excel dashboard</div>
+      <p>
+        Analysed 9,994 order lines. The top 20 loss-making product pairs still generated 16.9% of sales;
+        higher discounts coincided with lower margins in all 25 matched product/region groups.
+        Flagged groups for pricing review rather than claiming causality.
+      </p>
+    </div>
+    <div class="nums">
+      <div class="num"><b class="mono">9,994</b><span>order lines</span></div>
+      <div class="num"><b class="mono">304</b><span>loss-making pairs</span></div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div>
+      <h3>Marketplace delivery — 6,534 late orders and the review gap</h3>
+      <div class="meta">Olist public dataset · SQLite + Python</div>
+      <p>
+        Joined five tables across 96,470 delivered orders. Late orders averaged 2.27/5 in reviews vs 4.29/5
+        for on-time orders. Ranked sellers by late-order count with a 50-delivery minimum to avoid small-sample noise.
+      </p>
+    </div>
+    <div class="nums">
+      <div class="num"><b class="mono">96,470</b><span>delivered orders</span></div>
+      <div class="num"><b class="mono">6,534</b><span>late deliveries</span></div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div>
+      <h3>Customer churn — 78% precision at a 141-contact budget</h3>
+      <div class="meta">IBM Telco sample · Python + scikit-learn</div>
+      <p>
+        Segmented 7,043 accounts and compared logistic regression with a random forest on a stratified
+        1,409-account holdout. The forest ranked 110 observed churners in a 141-contact queue — 2.94× the
+        test-set churn rate; logistic regression ranked 105.
+      </p>
+    </div>
+    <div class="nums">
+      <div class="num"><b class="mono">7,043</b><span>accounts</span></div>
+      <div class="num"><b class="mono">78.0%</b><span>precision</span></div>
+    </div>
+  </div>
+
+  <h2>Services</h2>
+  <table>
+    <tr><th>Service</th><th>What you get</th><th>Timeline</th></tr>
+    <tr><td>Excel dashboard</td><td>KPI cards, PivotTables, slicers, insights summary, walkthrough video</td><td>3–5 days</td></tr>
+    <tr><td>Power BI report</td><td>Data model, DAX measures, report, .pbix + PDF, walkthrough</td><td>4–7 days</td></tr>
+    <tr><td>Tableau dashboard</td><td>Interactive workbook, calculated fields, filters, written findings</td><td>4–7 days</td></tr>
+    <tr><td>SQL / Python analysis</td><td>Commented code, result tables/charts, written findings</td><td>3–6 days</td></tr>
+    <tr><td>Data cleaning</td><td>Clean file, changes log, data-quality summary</td><td>1–3 days</td></tr>
+    <tr><td>Churn analytics</td><td>Ranked contact list, model comparison, budget-based precision</td><td>5–8 days</td></tr>
+  </table>
+  <p style="font-size:8.4pt;color:var(--muted);margin-top:5px">Monthly reporting retainers available · India (INR) and international (USD) clients.</p>
+
+  <h2>How I work</h2>
+  <div class="two">
+    <ul>
+      <li>Question and metric definitions confirmed before I touch the data</li>
+      <li>Fixed scope, fixed price, fixed delivery date</li>
+      <li>Change log for every data transformation</li>
+    </ul>
+    <ul>
+      <li>Dashboard + written insight, not charts alone</li>
+      <li>Assumptions and caveats stated openly</li>
+      <li>One week of questions after delivery</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:12px;font-size:8.8pt;color:#33424d;border:1px solid var(--line);border-radius:6px;padding:7px 11px;background:#fafcfd">
+    <b style="color:var(--accent);font-size:7.6pt;letter-spacing:.1em;text-transform:uppercase">Every project includes&nbsp;</b>
+    Dashboard file · 3–5 written insights · walkthrough video · one week of questions
+  </p>
+
+  <div class="footer">
+    <span>Nelsan Meher · Data Analyst Portfolio</span>
+    <span>All projects public at github.com/nelscore</span>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page page-break">
+  <h2 style="margin-top:0">Case studies</h2>
+
+  <div class="case">
+    <div class="case-grid">
+      <div class="case-num mono">01</div>
+      <div>
+        <h3>A profitable store that was losing money on 304 products</h3>
+        <p>
+          <b>Problem:</b> total sales and profit looked healthy, but management couldn't see which products were
+          dragging margin down.
+        </p>
+        <p>
+          <b>Approach:</b> defined loss-making at product ID/name pair level (not just category), measured how much
+          of total sales came from the worst performers, then compared margins across matched discount groups.
+        </p>
+        <p>
+          <b>Result:</b> 304 of 1,894 pairs were loss-making; the top 20 still generated 16.9% of sales, so cutting
+          them outright would hurt revenue. In all 25 matched product/region groups, higher discounts lined up with
+          lower margins — two groups had enough repeat data to flag for pricing review.
+        </p>
+        <p class="caveat">
+          Note: observational data. The analysis identifies where a pricing review is worth doing; it does not prove
+          discounting caused the loss.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-grid">
+      <div class="case-num mono">02</div>
+      <div>
+        <h3>Late deliveries were concentrated in a few sellers — and visible in reviews</h3>
+        <p>
+          <b>Problem:</b> delivery performance was tracked overall, not by seller, and never connected to customer
+          experience.
+        </p>
+        <p>
+          <b>Approach:</b> joined five marketplace tables into one order-level view; defined late as delivered after
+          the promised date; filtered to delivered orders; ranked sellers with a minimum of 50 eligible deliveries;
+          joined review scores at order level.
+        </p>
+        <p>
+          <b>Result:</b> 6,534 of 96,470 delivered orders were late. Late orders averaged 2.27/5 in reviews vs 4.29/5
+          for on-time orders. The problem was concentrated in a small group of sellers — a coaching list, not a
+          marketplace-wide issue.
+        </p>
+        <p class="caveat">
+          Note: correlation, not causation. The review gap is a signal to investigate, not proof that lateness alone
+          caused the score.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-grid">
+      <div class="case-num mono">03</div>
+      <div>
+        <h3>A churn model built around a real contact budget</h3>
+        <p>
+          <b>Problem:</b> accuracy across all customers is the wrong metric when the retention team can only contact
+          a limited number of people each month.
+        </p>
+        <p>
+          <b>Approach:</b> segmented 7,043 accounts in SQL; compared logistic regression and random forest on a
+          stratified 1,409-account holdout; simulated a 141-contact budget (10% of the holdout) and measured how many
+          real churners appeared in that queue.
+        </p>
+        <p>
+          <b>Result:</b> the random forest ranked 110 observed churners — 78.0% precision, 2.94× the test-set churn
+          rate. Logistic regression ranked 105, so the simpler, explainable model remains a serious option.
+        </p>
+        <p class="caveat">
+          Note: the contact budget is a simulation, not a deployed campaign. Real-world precision depends on data
+          freshness and the action taken after contact.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Education &amp; certifications</h2>
+  <table>
+    <tr>
+      <td>B.Tech, CSE (Cyber Security)</td>
+      <td>Sambalpur University Institute of Information Technology · 2022–2026</td>
+    </tr>
+    <tr>
+      <td>Data Analysis Program</td>
+      <td>AccioJob · 2025–2026</td>
+    </tr>
+    <tr>
+      <td>Google Cloud Computing Foundations</td>
+      <td>Data, ML and AI in Google Cloud</td>
+    </tr>
+    <tr>
+      <td>Languages</td>
+      <td>English · Hindi · Odia</td>
+    </tr>
+  </table>
+
+  <h2>Let's talk</h2>
+  <p style="font-size:9.4pt">
+    If you have a sales, delivery or customer dataset and a decision to make, send me a sample file and the question.
+    I'll reply within 24 hours with a fixed scope, price and timeline — or tell you honestly if I'm not the right fit.
+  </p>
+  <div class="kv" style="margin-top:8px">
+    <span class="pill">+91 78470 39844 · WhatsApp</span>
+    <span class="pill">nelson.mhr27@gmail.com</span>
+    <span class="pill">linkedin.com/in/nelsan-analyst</span>
+    <span class="pill">github.com/nelscore</span>
+    <span class="pill">Portfolio: nelscore.github.io</span>
+  </div>
+
+  <div class="price-box">
+    <span class="deliver-label">Launch pricing · first 5 clients · fixed scope</span>
+    <div class="price-grid">
+      <div><b>Excel dashboard</b><span>₹1,200 / $15</span></div>
+      <div><b>Power BI report</b><span>₹1,500 / $18</span></div>
+      <div><b>Tableau dashboard</b><span>₹1,500 / $18</span></div>
+      <div><b>SQL / Python analysis</b><span>₹1,800 / $22</span></div>
+      <div><b>Churn analytics</b><span>₹2,500 / $30</span></div>
+      <div><b>Monthly reporting</b><span>₹4,000 / $50</span></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Nelsan Meher · Data Analyst Portfolio</span>
+    <span>Page 2 of 2</span>
+  </div>
+</div>
+
+</body>
+</html>

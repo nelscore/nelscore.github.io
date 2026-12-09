@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" data-currency="usd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelsan Meher — Data Analyst | Excel, Power BI, Tableau, SQL &amp; Python</title>
+<meta name="description" content="Data analyst for India and international clients. Excel, Power BI and Tableau dashboards, SQL and Python analysis, churn models and monthly reporting. Fixed scope, fixed price.">
+<meta property="og:title" content="Nelsan Meher — Data Analyst">
+<meta property="og:description" content="Messy data in. Clear decisions out. Dashboards, SQL/Python analysis and churn models for India and international clients.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%235eead4'/><stop offset='1' stop-color='%2360a5fa'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='68' font-size='50' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23050a0f'>NM</text></svg>">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nelsan Meher",
+  "jobTitle": "Data Analyst",
+  "email": "mailto:nelson.mhr27@gmail.com",
+  "telephone": "+91-78470-39844",
+  "url": "https://github.com/nelscore",
+  "sameAs": ["https://linkedin.com/in/nelsan-analyst", "https://github.com/nelscore"],
+  "knowsAbout": ["SQL", "Python", "Power BI", "Tableau", "Microsoft Excel", "Data Analysis", "Data Visualization", "Churn Analysis"],
+  "address": {"@type": "PostalAddress", "addressLocality": "Nuapada", "addressRegion": "Odisha", "addressCountry": "IN"}
+}
+</script>
+<style>
+  :root{
+    --bg:#05070c;
+    --bg-2:#070c13;
+    --panel:rgba(255,255,255,.028);
+    --panel-2:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.085);
+    --line-soft:rgba(255,255,255,.055);
+    --text:#eaf1f7;
+    --muted:#93a4b5;
+    --muted-2:#6b7f92;
+    --teal:#5eead4;
+    --blue:#60a5fa;
+    --violet:#a78bfa;
+    --rose:#fb7185;
+    --green:#34d399;
+    --max:1200px;
+    --radius:20px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/84px 84px,
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/84px 84px;
+    mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 10%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse 85% 60% at 50% 0%,#000 10%,transparent 78%);
+    opacity:.55;
+  }
+  .noise{
+    position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:rgba(94,234,212,.28);color:#fff}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  button{font:inherit;color:inherit}
+  .mono{font-family:"Cascadia Code","SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .grad{
+    background:linear-gradient(100deg,var(--teal),var(--blue) 55%,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    background-size:220% 100%;animation:gradShift 9s ease-in-out infinite alternate;
+  }
+  @keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--teal);color:#04120f;padding:8px 14px;border-radius:8px;z-index:200;font-weight:700}
+  .skip:focus{left:16px}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+
+  /* ---------- Progress + header ---------- */
+  .scroll-progress{
+    position:fixed;top:0;left:0;right:0;height:2px;z-index:150;transform:scaleX(0);transform-origin:0 50%;
+    background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet));
+  }
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(5,7,12,.62);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-bottom:1px solid transparent;
+    transition:background .3s,border-color .3s,box-shadow .3s;
+  }
+  header.scrolled{background:rgba(5,7,12,.9);border-bottom-color:var(--line-soft);box-shadow:0 18px 40px -24px rgba(0,0,0,.9)}
+  .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+  .brand-mark{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(140deg,var(--teal),#38bdf8 55%,#818cf8);
+    color:#04120f;font-weight:800;font-size:.82rem;letter-spacing:.02em;
+    box-shadow:0 8px 24px -8px rgba(94,234,212,.65),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-text strong{font-size:.95rem;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+  .brand-text small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);white-space:nowrap}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:.88rem;color:var(--muted)}
+  .nav-links > a{text-decoration:none;position:relative;padding:6px 0;transition:color .2s}
+  .nav-links > a:not(.nav-cta)::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--teal),var(--blue));
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--ease);
+  }
+  .nav-links > a:hover{color:var(--text)}
+  .nav-links > a:hover::after{transform:scaleX(1)}
+  .nav-cta{
+    color:#04120f!important;background:linear-gradient(135deg,var(--teal),#7dd3fc);
+    padding:9px 18px!important;border-radius:10px;font-weight:700;font-size:.84rem;
+    box-shadow:0 8px 24px -10px rgba(94,234,212,.6);transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 30px -10px rgba(94,234,212,.75)}
+  .nav-controls{display:flex;align-items:center;gap:8px}
+  .seg{display:flex;align-items:center;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:9px;padding:2px}
+  .seg button{
+    border:0;background:transparent;color:var(--muted-2);cursor:pointer;
+    font-size:.7rem;font-weight:600;letter-spacing:.04em;padding:5px 8px;border-radius:6px;
+    transition:background .2s,color .2s;
+  }
+  .seg button:hover{color:var(--text)}
+  .seg button.active{background:rgba(94,234,212,.13);color:var(--teal)}
+  .menu-btn{
+    display:none;width:38px;height:36px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+    border-radius:9px;cursor:pointer;place-items:center;font-size:1rem;color:var(--text);
+  }
+
+  /* ---------- Buttons / badges ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 22px;border-radius:11px;text-decoration:none;font-weight:650;font-size:.93rem;
+    border:1px solid transparent;transition:transform .2s var(--ease),box-shadow .2s,background .2s,border-color .2s;
+    cursor:pointer;white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--teal),#7dd3fc);color:#04120f;
+    box-shadow:0 14px 34px -14px rgba(94,234,212,.75);
+  }
+  .btn-primary:hover{box-shadow:0 20px 42px -14px rgba(94,234,212,.9)}
+  .btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+  .btn-wa{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.35);color:#7ff0aa}
+  .btn-wa:hover{background:rgba(37,211,102,.2)}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;font-size:.74rem;color:#c4d3df;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);padding:7px 13px;border-radius:100px;
+    backdrop-filter:blur(8px);letter-spacing:.02em;
+  }
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);position:relative;flex:none}
+  .pulse::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(94,234,212,.5);
+    animation:pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(.6);opacity:1}80%,100%{transform:scale(1.9);opacity:0}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;padding:64px 0 0;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45}
+  .orb-a{width:520px;height:520px;left:-160px;top:-140px;background:radial-gradient(circle,rgba(94,234,212,.45),transparent 66%)}
+  .orb-b{width:560px;height:560px;right:-180px;top:40px;background:radial-gradient(circle,rgba(129,140,248,.34),transparent 66%)}
+  .orb-c{width:360px;height:360px;left:38%;top:280px;background:radial-gradient(circle,rgba(96,165,250,.22),transparent 66%)}
+  .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:44px;align-items:center;padding-top:38px}
+  .hero h1{
+    font-family:"Bahnschrift SemiBold","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    font-size:clamp(2.6rem,5.6vw,4.5rem);line-height:1.02;letter-spacing:-.038em;font-weight:700;
+    margin:22px 0 20px;
+  }
+  .hero h1 span{display:block}
+  .hero-sub{color:var(--muted);font-size:1.02rem;max-width:560px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-meta{list-style:none;display:flex;flex-wrap:wrap;gap:18px;margin-top:24px;font-size:.78rem;color:var(--muted-2)}
+  .hero-meta li{display:flex;align-items:center;gap:6px}
+  .hero-meta svg{color:var(--teal);flex:none}
+
+  .hero-visual{perspective:1400px}
+  .orb-panel{
+    position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin-left:auto;
+    border-radius:26px;border:1px solid rgba(255,255,255,.1);
+    background:
+      radial-gradient(circle at 50% 38%,rgba(94,234,212,.10),transparent 58%),
+      radial-gradient(circle at 80% 85%,rgba(129,140,248,.09),transparent 55%),
+      linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 50px 100px -40px rgba(0,0,0,.95),0 0 90px -50px rgba(94,234,212,.5);
+    overflow:hidden;
+    transform:rotateY(-9deg) rotateX(3deg);
+    transition:transform .5s var(--ease);
+    animation:panelFloat 9s ease-in-out infinite;
+  }
+  .orb-panel:hover{transform:rotateY(-3deg) rotateX(1deg) translateY(-4px)}
+  @keyframes panelFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  .orb-panel canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .scan{
+    position:absolute;left:8%;right:8%;height:1px;top:0;pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(94,234,212,.55),transparent);
+    box-shadow:0 0 18px rgba(94,234,212,.35);
+    animation:scan 7s linear infinite;
+  }
+  @keyframes scan{0%{top:12%;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:88%;opacity:0}}
+  .panel-tag{
+    position:absolute;left:18px;top:16px;z-index:2;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted-2);display:flex;align-items:center;gap:7px;
+  }
+  .panel-tag i{width:5px;height:5px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);font-style:normal}
+  .chip{
+    position:absolute;z-index:2;display:flex;flex-direction:column;gap:1px;
+    background:rgba(7,12,18,.78);border:1px solid rgba(255,255,255,.1);border-radius:13px;
+    padding:9px 13px;backdrop-filter:blur(12px);box-shadow:0 18px 36px -18px #000;
+    animation:chipFloat 7s ease-in-out infinite;
+  }
+  .chip span{font-family:"Cascadia Code",Consolas,monospace;font-size:1rem;font-weight:650;letter-spacing:-.02em;color:#fff}
+  .chip small{font-size:.62rem;color:var(--muted-2);letter-spacing:.02em;white-space:nowrap}
+  .chip-a{left:14px;top:12%}
+  .chip-b{right:14px;bottom:16%;animation-delay:-2.4s}
+  .chip-c{right:14px;top:12%;animation-delay:-4.2s}
+  @keyframes chipFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);margin-top:54px;
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+  }
+  .stat{padding:24px 24px 22px 0}
+  .stat + .stat{padding-left:26px;border-left:1px solid var(--line-soft)}
+  .stat b{display:block;font-size:1.72rem;line-height:1.1;letter-spacing:-.03em;font-weight:650;color:#fff}
+  .stat span{display:block;margin-top:4px;font-size:.72rem;color:var(--muted-2);letter-spacing:.05em;text-transform:uppercase}
+
+  /* ---------- Marquee ---------- */
+  .marquee{
+    position:relative;z-index:1;overflow:hidden;border-bottom:1px solid var(--line-soft);
+    padding:15px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  }
+  .marquee-track{display:flex;width:max-content;gap:34px;animation:marquee 34s linear infinite;color:var(--muted-2);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track i{font-style:normal;color:rgba(94,234,212,.55)}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections ---------- */
+  section{position:relative;padding:100px 0}
+  .sec-head{max-width:660px;margin-bottom:44px}
+  .sec-label{
+    display:flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:14px;font-weight:600;
+  }
+  .sec-label::after{content:"";height:1px;width:52px;background:linear-gradient(90deg,var(--teal),transparent)}
+  h2{
+    font-family:"Bahnschrift SemiBold","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+    font-size:clamp(1.85rem,3.6vw,2.7rem);line-height:1.08;letter-spacing:-.03em;font-weight:650;
+  }
+  .sec-head p{color:var(--muted);margin-top:14px;font-size:.96rem}
+
+  /* ---------- Services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{
+    position:relative;overflow:hidden;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.014));
+    border:1px solid var(--line);border-radius:17px;padding:22px 20px;
+    transform-style:preserve-3d;transition:border-color .3s,box-shadow .3s,transform .25s var(--ease);
+    will-change:transform;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(94,234,212,.11),transparent 62%);
+  }
+  .card:hover{border-color:rgba(94,234,212,.32);box-shadow:0 24px 50px -30px rgba(0,0,0,.9),0 0 0 1px rgba(94,234,212,.06)}
+  .card:hover::before{opacity:1}
+  .card-icon{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;
+    background:linear-gradient(135deg,rgba(94,234,212,.14),rgba(96,165,250,.1));
+    border:1px solid rgba(94,234,212,.22);color:var(--teal);
+  }
+  .card-icon svg{width:19px;height:19px}
+  .card h3{font-size:.98rem;font-weight:640;letter-spacing:-.01em;line-height:1.35}
+  .card p{font-size:.83rem;color:var(--muted);margin-top:8px;flex:1}
+  .card-price{display:flex;align-items:baseline;gap:7px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .price{font-family:"Cascadia Code",Consolas,monospace;font-size:1.02rem;font-weight:650;color:#fff;letter-spacing:-.02em}
+  .from{font-size:.64rem;color:var(--muted-2);text-transform:uppercase;letter-spacing:.1em}
+  .svc-note{
+    margin-top:20px;display:flex;align-items:flex-start;gap:10px;font-size:.78rem;color:var(--muted-2);
+    border:1px dashed rgba(255,255,255,.12);border-radius:12px;padding:13px 16px;
+  }
+  .svc-note svg{color:var(--teal);flex:none;margin-top:2px}
+
+  /* ---------- Work ---------- */
+  .project{
+    display:grid;grid-template-columns:1.12fr .88fr;border:1px solid var(--line);border-radius:22px;
+    overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));
+    margin-bottom:18px;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s;
+  }
+  .project:hover{border-color:rgba(94,234,212,.28);transform:translateY(-3px);box-shadow:0 34px 70px -40px #000}
+  .project-body{padding:34px 34px 30px;display:flex;flex-direction:column}
+  .project-index{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin-bottom:12px}
+  .project h3{font-size:1.38rem;line-height:1.25;letter-spacing:-.02em;font-weight:650;margin-bottom:12px}
+  .project-body > p{color:var(--muted);font-size:.9rem}
+  .project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .ptag{font-size:.66rem;color:#b9c9d6;border:1px solid var(--line);border-radius:100px;padding:3px 9px;background:rgba(255,255,255,.025)}
+  .project-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-soft)}
+  .project-metrics b{display:block;font-size:1.12rem;letter-spacing:-.02em;font-weight:650;color:var(--teal)}
+  .project-metrics span{display:block;font-size:.66rem;color:var(--muted-2);line-height:1.35;margin-top:2px}
+  .project-link{
+    display:inline-flex;align-items:center;gap:7px;margin-top:22px;color:var(--teal);
+    text-decoration:none;font-size:.82rem;font-weight:600;width:max-content;
+  }
+  .project-link:hover{text-decoration:underline;text-underline-offset:4px}
+  .project-visual{
+    position:relative;display:grid;place-items:center;padding:32px;min-height:330px;
+    border-left:1px solid var(--line);
+    background:
+      radial-gradient(420px 300px at 70% 18%,rgba(94,234,212,.09),transparent 60%),
+      radial-gradient(360px 300px at 20% 100%,rgba(129,140,248,.07),transparent 60%),
+      #060b11;
+  }
+  .project-visual::before{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/34px 34px,
+               linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/34px 34px;
+    mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%);
+    -webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 75%);
+  }
+  .dash{
+    position:relative;width:100%;max-width:340px;border-radius:15px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.11);background:rgba(9,15,21,.92);
+    box-shadow:0 40px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.06);
+    transform:rotate(-1.6deg);transition:transform .4s var(--ease);backdrop-filter:blur(6px);
+  }
+  .project:hover .dash{transform:rotate(0) translateY(-3px)}
+  .dash-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 14px;border-bottom:1px solid var(--line-soft);font-size:.66rem;color:#b8c7d4;letter-spacing:.02em;
+  }
+  .dash-dots{display:flex;gap:4px}
+  .dash-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18)}
+  .dash-dots i:first-child{background:rgba(251,113,133,.6)}
+  .dash-body{padding:16px 14px 14px}
+  .bars{display:flex;align-items:flex-end;gap:7px;height:112px;margin:6px 0 10px}
+  .bars i{
+    flex:1;border-radius:3px 3px 1px 1px;height:var(--h);
+    background:linear-gradient(180deg,rgba(94,234,212,.95),rgba(94,234,212,.18));
+    box-shadow:0 0 18px -6px rgba(94,234,212,.5);
+  }
+  .bars i.neg{background:linear-gradient(180deg,rgba(251,113,133,.95),rgba(251,113,133,.16));box-shadow:0 0 18px -6px rgba(251,113,133,.5)}
+  .dash-foot{display:flex;justify-content:space-between;font-size:.6rem;color:var(--muted-2);margin-top:4px}
+  .dash-foot .neg{color:#fda4af}
+  .gauge{display:flex;align-items:baseline;gap:8px;padding:6px 0 10px}
+  .gauge b{font-family:"Cascadia Code",Consolas,monospace;font-size:1.9rem;letter-spacing:-.04em;color:#fff}
+  .gauge span{font-size:.64rem;color:var(--muted-2)}
+  .track{height:6px;border-radius:100px;background:rgba(255,255,255,.08);overflow:hidden}
+  .track i{display:block;height:100%;min-width:8px;border-radius:100px;background:linear-gradient(90deg,var(--teal),var(--blue));box-shadow:0 0 14px rgba(94,234,212,.5)}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .compare div{border:1px solid var(--line-soft);border-radius:8px;padding:7px 9px;font-size:.58rem;color:var(--muted-2)}
+  .compare b{display:block;font-family:"Cascadia Code",Consolas,monospace;font-size:.86rem;color:#e9f3f8;margin-top:2px}
+
+  /* ---------- Process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .step{
+    position:relative;border:1px solid var(--line);border-radius:16px;padding:24px 20px 22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008));
+    transition:border-color .3s,transform .3s var(--ease);
+  }
+  .step:hover{border-color:rgba(94,234,212,.28);transform:translateY(-3px)}
+  .step-num{
+    position:absolute;right:16px;top:10px;font-family:"Bahnschrift","Segoe UI",sans-serif;
+    font-size:2.4rem;font-weight:700;color:rgba(255,255,255,.055);line-height:1;letter-spacing:-.04em;
+  }
+  .step-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(94,234,212,.1),0 0 18px rgba(94,234,212,.55);margin-bottom:18px}
+  .step h3{font-size:.96rem;font-weight:640;margin-bottom:7px}
+  .step p{font-size:.82rem;color:var(--muted)}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:48px;align-items:start}
+  .portrait{
+    position:relative;width:100%;aspect-ratio:4/5;max-width:360px;border-radius:24px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.12);
+    background:
+      radial-gradient(circle at 50% 30%,rgba(94,234,212,.22),transparent 60%),
+      linear-gradient(160deg,#0d1a22,#080d13 60%);
+    box-shadow:0 40px 80px -40px #000,inset 0 1px 0 rgba(255,255,255,.08);
+    transform-style:preserve-3d;transition:transform .3s var(--ease);
+  }
+  .portrait::before{
+    content:"";position:absolute;inset:0;opacity:.35;
+    background:linear-gradient(rgba(94,234,212,.12) 1px,transparent 1px) 0 0/26px 26px,
+               linear-gradient(90deg,rgba(94,234,212,.12) 1px,transparent 1px) 0 0/26px 26px;
+    mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%);
+    -webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 72%);
+  }
+  .portrait-mono{
+    position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;
+  }
+  .portrait-mono b{
+    font-family:"Bahnschrift","Segoe UI",sans-serif;font-size:4.6rem;letter-spacing:-.05em;line-height:1;
+    background:linear-gradient(135deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 24px rgba(94,234,212,.25));
+  }
+  .portrait-mono small{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted-2)}
+  .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+  .portrait-badge{
+    position:absolute;z-index:3;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;
+    background:rgba(5,10,15,.78);border:1px solid rgba(255,255,255,.12);border-radius:100px;
+    padding:7px 12px;font-size:.68rem;color:#cfe0ea;backdrop-filter:blur(10px);
+  }
+  .portrait-badge .pulse{width:6px;height:6px}
+  .about-copy h2{margin-bottom:18px}
+  .about-copy p{color:var(--muted);font-size:.95rem;margin-bottom:13px}
+  .about-copy strong{color:var(--text);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 26px}
+  .chip-s{font-size:.72rem;padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:#c5d4df}
+  .timeline{list-style:none;display:grid;gap:12px;margin-top:6px}
+  .timeline li{display:flex;gap:11px;font-size:.84rem;color:var(--muted)}
+  .timeline li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--teal);margin-top:8px;flex:none}
+  .about-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:26px;font-size:.78rem;color:var(--muted-2)}
+  .about-foot a{color:var(--teal);text-decoration:none;font-weight:600}
+  .about-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- Contact ---------- */
+  .contact-panel{
+    padding:1px;border-radius:27px;
+    background:linear-gradient(135deg,rgba(94,234,212,.55),rgba(96,165,250,.12) 42%,rgba(167,139,250,.5));
+    box-shadow:0 50px 100px -50px #000;
+  }
+  .contact-inner{
+    border-radius:26px;padding:52px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(600px 300px at 8% 0%,rgba(94,234,212,.12),transparent 65%),
+      radial-gradient(500px 280px at 95% 100%,rgba(129,140,248,.1),transparent 65%),
+      linear-gradient(180deg,#0a1118,#070c12);
+  }
+  .contact-inner h2{max-width:620px}
+  .contact-inner > p{color:var(--muted);max-width:580px;margin-top:14px;font-size:.95rem}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-top:34px;max-width:760px}
+  .c-item{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-top:1px solid var(--line-soft)}
+  .c-item svg{color:var(--teal);flex:none;margin-top:3px}
+  .c-item small{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted-2)}
+  .c-item a,.c-item span.v{font-size:.86rem;color:#d6e3ec;text-decoration:none;word-break:break-word}
+  .c-item a:hover{color:var(--teal)}
+  .contact-note{margin-top:26px;font-size:.72rem;color:var(--muted-2)}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line-soft);padding:26px 0 34px;position:relative;z-index:1}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.76rem;color:var(--muted-2)}
+  .foot-l{display:flex;align-items:center;gap:10px}
+  .foot-l b{font-weight:650;color:#c8d7e2}
+  .foot-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .foot-r a{text-decoration:none}
+  .foot-r a:hover{color:var(--teal)}
+  .clock{display:inline-flex;align-items:center;gap:6px}
+  .clock i{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+  /* ---------- Back to top ---------- */
+  .wa-fab{
+    position:fixed;right:20px;left:auto;bottom:20px;z-index:91;display:inline-flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border-radius:50%;text-decoration:none;
+    background:linear-gradient(135deg,#34d399,#22c55e 55%,#16a34a);border:1px solid rgba(255,255,255,.28);color:#04120f;
+    backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(34,197,94,.6),inset 0 1px 0 rgba(255,255,255,.4);
+    opacity:0;pointer-events:none;transform:translateY(10px);
+    transition:background .2s,border-color .2s,transform .3s,opacity .3s;
+  }
+  .wa-fab.show{opacity:1;pointer-events:auto;transform:none}
+  .wa-fab:hover{filter:brightness(1.06);transform:translateY(-2px)}
+  .wa-fab svg{flex:none}
+  .wa-fab span{display:none}
+  .backtop{
+    position:fixed;right:20px;bottom:74px;z-index:90;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(10,16,23,.85);color:var(--text);cursor:pointer;
+    display:grid;place-items:center;backdrop-filter:blur(10px);
+    opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s;
+  }
+  .backtop.show{opacity:1;pointer-events:auto;transform:none}
+  .backtop:hover{border-color:rgba(94,234,212,.4);color:var(--teal)}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;translate:0 26px;transition:opacity .75s var(--ease) var(--d,0s),translate .75s var(--ease) var(--d,0s)}
+  .reveal.in{opacity:1;translate:0 0}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1120px){
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{gap:30px}
+    .chip-c{display:none}
+  }
+  @media (max-width:980px){
+    header{background:rgba(5,7,12,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+    .nav-links{
+      display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+      background:#070c12;border-bottom:1px solid var(--line);padding:8px 24px 20px;
+      box-shadow:0 30px 50px -20px #000;
+    }
+    .nav-links.open{display:flex}
+    .nav-links > a{padding:13px 0;width:100%;border-bottom:1px solid var(--line-soft)}
+    .nav-links > a:last-child{border-bottom:0}
+    .nav-links > a::after{display:none}
+    .nav-links .nav-cta{margin-top:12px;text-align:center;padding:12px 18px!important}
+    .menu-btn{display:grid}
+    .hero{padding-top:36px}
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .hero-copy{max-width:640px}
+    .orb-panel{margin:0 auto;transform:none;max-width:500px}
+    .orb-panel:hover{transform:none}
+    .hero-sub{max-width:640px}
+    .stats{margin-top:40px}
+    .project{grid-template-columns:1fr}
+    .project-visual{border-left:0;border-top:1px solid var(--line);min-height:300px}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .portrait{margin:0 auto;max-width:320px}
+    .contact-inner{padding:38px 28px}
+  }
+  @media (min-width:881px) and (max-width:980px){
+    .hero-grid{grid-template-columns:1.06fr .94fr;gap:26px}
+    .hero h1{font-size:clamp(2.1rem,4.8vw,2.9rem)}
+    .hero-sub{font-size:.93rem}
+    .hero-actions{gap:8px}
+    .hero-actions .btn{padding:11px 16px;font-size:.86rem}
+    .orb-panel{max-width:100%}
+    .chip-c{display:none}
+  }
+  @media (max-width:720px){
+    .brand-text small{display:none}    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:18px 12px 16px 0}
+    .stat:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line-soft)}
+    .stat:nth-child(4){border-top:1px solid var(--line-soft)}
+    .stat b{font-size:1.45rem}
+    section{padding:72px 0}
+    .contact-grid{grid-template-columns:1fr}
+    .project-metrics{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .brand-text{display:none}
+    .nav{height:70px}
+    .nav-links{top:70px}
+    .hero{padding-top:24px}
+    .hero h1{font-size:clamp(2.25rem,10.5vw,3rem)}
+    .hero-actions .btn{flex:1 1 auto}
+    .hero-meta{gap:10px;flex-direction:column;align-items:flex-start}
+    .orb-panel{max-width:100%}
+    .chip-a{left:10px;top:8%}
+    .chip-b{right:10px;bottom:10%}
+    .chip span{font-size:.85rem}
+    .chip small{font-size:.56rem}
+    .stats{grid-template-columns:1fr}
+    .stat{border-left:0!important;padding-left:0!important}
+    .stat + .stat{border-top:1px solid var(--line-soft)}
+    .svc-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .project-body{padding:26px 22px}
+    .project-visual{padding:22px;min-height:280px}
+    .project-metrics{grid-template-columns:1fr 1fr}
+    .project h3{font-size:1.18rem}
+    .contact-inner{padding:30px 20px}
+    .contact-actions .btn{flex:1 1 100%}
+    .backtop{right:14px;bottom:68px}
+    .wa-fab{right:14px;left:auto;bottom:14px;width:44px;height:44px;padding:0;justify-content:center}
+    .wa-fab span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;translate:none}
+    .orb-panel{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<header id="header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Nelsan Meher — home">
+      <span class="brand-mark" aria-hidden="true">NM</span>
+      <span class="brand-text">
+        <strong>Nelsan Meher</strong>
+        <small data-i18n="brand.role">Data Analyst</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <a class="nav-cta" href="#contact" data-i18n="nav.cta">Hire me</a>
+    </nav>
+
+    <div class="nav-controls">
+      <div class="seg" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="hi">हिं</button>
+      </div>
+      <div class="seg" id="currencySwitch" role="group" aria-label="Currency">
+        <button type="button" data-cur="inr">₹</button>
+        <button type="button" data-cur="usd" class="active">$</button>
+      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="top">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.badge">Data analyst · India &amp; worldwide · 2 project slots open</span></span>
+        <h1>
+          <span data-i18n="hero.title1">Messy data in.</span>
+          <span class="grad" data-i18n="hero.title2">Clear decisions out.</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero.sub">I'm Nelsan — I build Excel, Power BI and Tableau dashboards, write SQL and Python analysis, and explain what the numbers mean for your business. Fixed scope, fixed price, delivered in days — not weeks.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work"><span data-i18n="hero.cta1">See my work</span> <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Start a project</a>
+        </div>
+        <ul class="hero-meta">
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.meta1">Replies within 24 hours</span></li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.meta2">India &amp; international clients</span></li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="hero.meta3">NDA-friendly</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orb-panel" id="orbPanel">
+          <canvas id="orbCanvas" aria-hidden="true"></canvas>
+          <span class="scan" aria-hidden="true"></span>
+          <span class="panel-tag"><i aria-hidden="true"></i>Live · data model</span>
+          <div class="chip chip-a"><span>78.0%</span><small data-i18n="chip.precision">precision at 141 contacts</small></div>
+          <div class="chip chip-b"><span>96,470</span><small data-i18n="chip.orders">orders analysed</small></div>
+          <div class="chip chip-c"><span>2</span><small data-i18n="chip.slots">project slots open</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats reveal" role="list">
+        <div class="stat" role="listitem"><b class="mono" data-count="9994">9,994</b><span data-i18n="stat1">order lines analysed</span></div>
+        <div class="stat" role="listitem"><b class="mono" data-count="96470">96,470</b><span data-i18n="stat2">delivered orders reviewed</span></div>
+        <div class="stat" role="listitem"><b class="mono" data-count="7043">7,043</b><span data-i18n="stat3">accounts in churn model</span></div>
+        <div class="stat" role="listitem"><b class="mono" data-count="3">3</b><span data-i18n="stat4">end-to-end projects</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Excel</span><i>✦</i><span>Power BI</span><i>✦</i><span>Tableau</span><i>✦</i><span>SQL</span><i>✦</i><span>Python</span><i>✦</i><span>pandas</span><i>✦</i><span>scikit-learn</span><i>✦</i><span>DAX</span><i>✦</i><span>PivotTables</span><i>✦</i><span>Data Cleaning</span><i>✦</i><span>Churn</span><i>✦</i><span>KPI Reporting</span><i>✦</i><span>Git</span><i>✦</i>
+      <span>Excel</span><i>✦</i><span>Power BI</span><i>✦</i><span>Tableau</span><i>✦</i><span>SQL</span><i>✦</i><span>Python</span><i>✦</i><span>pandas</span><i>✦</i><span>scikit-learn</span><i>✦</i><span>DAX</span><i>✦</i><span>PivotTables</span><i>✦</i><span>Data Cleaning</span><i>✦</i><span>Churn</span><i>✦</i><span>KPI Reporting</span><i>✦</i><span>Git</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ======= SERVICES ======= -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label" data-i18n="services.label">Services</div>
+        <h2 data-i18n="services.title">What I can build for you</h2>
+        <p data-i18n="services.desc">Eight ways I can help — from a one-off dashboard to a monthly reporting retainer. Every project ends with a written summary, not just charts.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="card reveal" data-tilt style="--d:.02s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg></div>
+          <h3 data-i18n="svc1.t">Excel dashboards</h3>
+          <p data-i18n="svc1.d">KPI cards, PivotTables and slicers — a dashboard your team can refresh without me.</p>
+          <div class="card-price"><span class="price" data-inr="₹1,200" data-usd="$15">$15</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt style="--d:.06s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3 data-i18n="svc2.t">Power BI reports</h3>
+          <p data-i18n="svc2.d">Clean data model, DAX measures, drill-through and a refresh-ready report.</p>
+          <div class="card-price"><span class="price" data-inr="₹1,500" data-usd="$18">$18</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt style="--d:.1s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg></div>
+          <h3 data-i18n="svc3.t">SQL analysis</h3>
+          <p data-i18n="svc3.d">Joins, aggregates and views for the questions Excel can't answer.</p>
+          <div class="card-price"><span class="price" data-inr="₹1,800" data-usd="$22">$22</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt style="--d:.14s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+          <h3 data-i18n="svc4.t">Python analysis</h3>
+          <p data-i18n="svc4.d">Cleaning, exploratory analysis and charts with pandas — reusable, commented code.</p>
+          <div class="card-price"><span class="price" data-inr="₹1,800" data-usd="$22">$22</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt style="--d:.02s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></svg></div>
+          <h3 data-i18n="svc5.t">Data cleaning</h3>
+          <p data-i18n="svc5.d">Duplicates, broken dates, inconsistent names — an analysis-ready file with a changes log.</p>
+          <div class="card-price"><span class="price" data-inr="₹700" data-usd="$9">$9</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt style="--d:.06s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+          <h3 data-i18n="svc6.t">Churn analytics</h3>
+          <p data-i18n="svc6.d">Who's about to leave and who to contact first — ranked to your budget, with honest metrics.</p>
+          <div class="card-price"><span class="price" data-inr="₹2,500" data-usd="$30">$30</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt style="--d:.1s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v9h9"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <h3 data-i18n="svc7.t">Tableau dashboards</h3>
+          <p data-i18n="svc7.d">Interactive Tableau workbooks for sales, profit and category performance.</p>
+          <div class="card-price"><span class="price" data-inr="₹1,500" data-usd="$18">$18</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+
+        <article class="card reveal" data-tilt style="--d:.14s">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4M8 14h3M8 17h6"/></svg></div>
+          <h3 data-i18n="svc8.t">Monthly reporting</h3>
+          <p data-i18n="svc8.d">Dashboard refresh plus a one-page "what changed" summary every month.</p>
+          <div class="card-price"><span class="price" data-inr="₹4,000/mo" data-usd="$50/mo">$50/mo</span><span class="from" data-i18n="price.from">starting</span></div>
+        </article>
+      </div>
+
+      <div class="svc-note reveal">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <span data-i18n="services.note">India: INR invoice · International: USD invoice via Wise or Payoneer · Launch pricing for the first 5 clients.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WORK ======= -->
+  <section id="work" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label" data-i18n="work.label">Selected work</div>
+        <h2 data-i18n="work.title">Proof, not promises</h2>
+        <p data-i18n="work.desc">Three end-to-end projects on public datasets. The code, assumptions and caveats are all on GitHub — check them before you hire me.</p>
+      </div>
+
+      <article class="project reveal">
+        <div class="project-body">
+          <div class="project-index mono">01 · Retail</div>
+          <h3 data-i18n="proj1.t">A profitable store that was losing money on 304 products</h3>
+          <p data-i18n="proj1.d">Analysed 9,994 order lines. The top 20 loss-making product pairs still generated 16.9% of sales, and higher discounts lined up with lower margins in all 25 matched product/region groups — flagged for pricing review, without claiming causality.</p>
+          <div class="project-tags"><span class="ptag">Excel</span><span class="ptag">PivotTables</span><span class="ptag">Profitability</span></div>
+          <div class="project-metrics">
+            <div><b class="mono">304</b><span data-i18n="proj1.m1">loss-making product pairs</span></div>
+            <div><b class="mono">16.9%</b><span data-i18n="proj1.m2">of sales from top 20 losers</span></div>
+            <div><b class="mono">25</b><span data-i18n="proj1.m3">discount/margin groups</span></div>
+          </div>
+          <a class="project-link" href="https://github.com/nelscore/novamart-retail-business-performance-analytics" target="_blank" rel="noopener">
+            <span data-i18n="work.viewcode">View code on GitHub</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="project-visual" aria-hidden="true">
+          <div class="dash">
+            <div class="dash-head"><span>Profit by category</span><span class="dash-dots"><i></i><i></i><i></i></span></div>
+            <div class="dash-body">
+              <div class="bars">
+                <i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:46%"></i><i class="neg" style="--h:30%"></i><i style="--h:88%"></i><i style="--h:54%"></i><i style="--h:70%"></i>
+              </div>
+              <div class="dash-foot"><span class="neg">304 loss pairs</span><span>9,994 rows</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-body">
+          <div class="project-index mono">02 · Marketplace</div>
+          <h3 data-i18n="proj2.t">6,534 late deliveries — and the review gap they leave behind</h3>
+          <p data-i18n="proj2.d">Joined five marketplace tables covering 96,470 delivered orders. Late orders averaged 2.27/5 in reviews versus 4.29/5 for on-time orders. Ranked sellers with a 50-delivery minimum so the result was a coaching list, not noise.</p>
+          <div class="project-tags"><span class="ptag">SQL</span><span class="ptag">SQLite</span><span class="ptag">Python</span></div>
+          <div class="project-metrics">
+            <div><b class="mono">6,534</b><span data-i18n="proj2.m1">late deliveries</span></div>
+            <div><b class="mono">2.27 / 4.29</b><span data-i18n="proj2.m2">late vs on-time review</span></div>
+            <div><b class="mono">5</b><span data-i18n="proj2.m3">tables joined in SQLite</span></div>
+          </div>
+          <a class="project-link" href="https://github.com/nelscore/olist-sales-and-delivery" target="_blank" rel="noopener">
+            <span data-i18n="work.viewcode">View code on GitHub</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="project-visual" aria-hidden="true">
+          <div class="dash">
+            <div class="dash-head"><span>Delivery performance</span><span class="dash-dots"><i></i><i></i><i></i></span></div>
+            <div class="dash-body">
+              <div class="gauge"><b>6,534</b><span>late / 96,470</span></div>
+              <div class="track"><i style="width:6.8%"></i></div>
+              <div class="compare">
+                <div>Late orders<b>2.27</b></div>
+                <div>On time<b>4.29</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project-body">
+          <div class="project-index mono">03 · Customer</div>
+          <h3 data-i18n="proj3.t">A churn model built around a real contact budget</h3>
+          <p data-i18n="proj3.d">Compared logistic regression with a random forest on a stratified 1,409-account holdout. At a simulated 141-contact budget, the forest ranked 110 observed churners — 78.0% precision, 2.94× the test-set churn rate.</p>
+          <div class="project-tags"><span class="ptag">Python</span><span class="ptag">scikit-learn</span><span class="ptag">Classification</span></div>
+          <div class="project-metrics">
+            <div><b class="mono">78.0%</b><span data-i18n="proj3.m1">precision at 141 contacts</span></div>
+            <div><b class="mono">2.94×</b><span data-i18n="proj3.m2">baseline churn rate</span></div>
+            <div><b class="mono">7,043</b><span data-i18n="proj3.m3">accounts segmented</span></div>
+          </div>
+          <a class="project-link" href="https://github.com/nelscore/subsight-360-customer-churn" target="_blank" rel="noopener">
+            <span data-i18n="work.viewcode">View code on GitHub</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="project-visual" aria-hidden="true">
+          <div class="dash">
+            <div class="dash-head"><span>Contact queue · 141</span><span class="dash-dots"><i></i><i></i><i></i></span></div>
+            <div class="dash-body">
+              <div class="gauge"><b>110</b><span>churners found</span></div>
+              <div class="track"><i style="width:78%"></i></div>
+              <div class="compare">
+                <div>Precision<b>78.0%</b></div>
+                <div>Baseline<b>×2.94</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======= PROCESS ======= -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-label" data-i18n="process.label">How it works</div>
+        <h2 data-i18n="process.title">Four steps, no surprises</h2>
+        <p data-i18n="process.desc">You don't need to know SQL, DAX or Python. You bring the question and the data; I bring the rest.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal" style="--d:.02s"><span class="step-num" aria-hidden="true">01</span><span class="step-dot" aria-hidden="true"></span><h3 data-i18n="step1.t">Send the question</h3><p data-i18n="step1.d">Share your file (or a 20-row sample) and the decision you're trying to make.</p></div>
+        <div class="step reveal" style="--d:.08s"><span class="step-num" aria-hidden="true">02</span><span class="step-dot" aria-hidden="true"></span><h3 data-i18n="step2.t">Scope &amp; price</h3><p data-i18n="step2.d">I confirm definitions, then send a fixed price and a delivery date. No hourly surprises.</p></div>
+        <div class="step reveal" style="--d:.14s"><span class="step-num" aria-hidden="true">03</span><span class="step-dot" aria-hidden="true"></span><h3 data-i18n="step3.t">Build &amp; review</h3><p data-i18n="step3.d">You get a draft to review. Revisions are included within the agreed scope.</p></div>
+        <div class="step reveal" style="--d:.2s"><span class="step-num" aria-hidden="true">04</span><span class="step-dot" aria-hidden="true"></span><h3 data-i18n="step4.t">Handover</h3><p data-i18n="step4.d">Files, written insights, a walkthrough video and one week of questions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT ======= -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="portrait reveal" data-tilt="strong">
+        <div class="portrait-mono"><b>NM</b><small>Nelsan Meher</small></div>
+        <!-- Apni photo yahan rakhein: assets/nelsan.jpg (square, 800x800+, plain background) -->
+        <img src="assets/nelsan.jpg" alt="Nelsan Meher" loading="lazy" onerror="this.remove()">
+        <div class="portrait-badge"><span class="pulse" aria-hidden="true"></span><span data-i18n="about.badge">Open to projects</span></div>
+      </div>
+
+      <div class="about-copy reveal">
+        <div class="sec-label" data-i18n="about.label">About</div>
+        <h2 data-i18n="about.title">Analyst. Builder. Straight talker.</h2>
+        <p data-i18n="about.p1">I'm Nelsan Meher, a computer science graduate from Odisha, India. Most businesses don't have a data problem — they have a "the answer is somewhere in these fourteen spreadsheets" problem.</p>
+        <p data-i18n="about.p2">My work starts with the question, not the tool: which decision changes if this number is right? Then I work in SQL and Python, and put the answer in front of people in Excel, Power BI or Tableau.</p>
+        <p data-i18n="about.p3">I'm available for freelance projects and full-time data analyst roles — for clients in India and internationally.</p>
+
+        <div class="chips" aria-label="Skills">
+          <span class="chip-s">SQL</span><span class="chip-s">Python</span><span class="chip-s">pandas</span><span class="chip-s">scikit-learn</span>
+          <span class="chip-s">Power BI</span><span class="chip-s">DAX</span><span class="chip-s">Tableau</span><span class="chip-s">Excel</span>
+          <span class="chip-s">PivotTables</span><span class="chip-s">Data cleaning</span><span class="chip-s">KPI reporting</span><span class="chip-s">Git</span>
+        </div>
+
+        <ul class="timeline">
+          <li data-i18n="about.timeline1">B.Tech, Computer Science (Cyber Security) · SUIT, 2022–2026</li>
+          <li data-i18n="about.timeline2">Data Analysis program · AccioJob, 2025–2026</li>
+          <li data-i18n="about.timeline3">Google Cloud Foundations: Data, ML &amp; AI</li>
+        </ul>
+
+        <div class="about-foot">
+          <span data-i18n="about.langlabel">Languages:</span>
+          <span data-i18n="about.langs">English, Hindi, Odia</span>
+          <a href="print-portfolio.html"><span data-i18n="about.pdf">Portfolio PDF</span> ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT ======= -->
+  <section id="contact" style="padding-top:20px">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div class="contact-inner">
+          <div class="sec-label" data-i18n="contact.label">Contact</div>
+          <h2 data-i18n="contact.title">Have a spreadsheet and a question?</h2>
+          <p data-i18n="contact.desc">Send me a sample and the decision you're trying to make. You'll get an honest answer within 24 hours — whether I can help, what it costs and how long it will take.</p>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:nelson.mhr27@gmail.com?subject=Dashboard%20project%20inquiry" data-i18n="contact.cta1">Email me</a>
+            <a class="btn btn-wa" href="https://wa.me/917847039844?text=Hi%20Nelsan%2C%20I%20have%20a%20data%20project%20in%20mind." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/nelsan-analyst" target="_blank" rel="noopener" data-i18n="contact.cta3">Message on LinkedIn</a>
+          </div>
+
+          <div class="contact-grid">
+            <div class="c-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+              <div><small data-i18n="contact.phone">Phone</small><a href="tel:+917847039844">+91 78470 39844</a></div>
+            </div>
+            <div class="c-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <div><small data-i18n="contact.email">Email</small><a href="mailto:nelson.mhr27@gmail.com">nelson.mhr27@gmail.com</a></div>
+            </div>
+            <div class="c-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><small data-i18n="contact.location">Location</small><span class="v">Nuapada, Odisha, India · Remote</span></div>
+            </div>
+            <div class="c-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.4 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5a10.2 10.2 0 0 0 6.8-9.7C22 6.6 17.5 2 12 2Z"/></svg>
+              <div><small>GitHub</small><a href="https://github.com/nelscore" target="_blank" rel="noopener">github.com/nelscore</a></div>
+            </div>
+          </div>
+
+          <p class="contact-note" data-i18n="contact.note">India &amp; international clients · NDA available · Payment via platform, bank transfer, Wise or Payoneer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-l">
+      <b data-i18n="footer.tagline">Data → decisions.</b>
+      <span>© <span id="year">2026</span> Nelsan Meher</span>
+    </div>
+    <div class="foot-r">
+      <span class="clock"><i aria-hidden="true"></i><span id="localTime">--:-- IST</span></span>
+      <a href="https://github.com/nelscore" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/nelsan-analyst" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="#top">Top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<button class="backtop" id="backTop" aria-label="Back to top">↑</button>
+<a class="wa-fab" id="waFab" href="https://wa.me/917847039844?text=Hi%20Nelsan%2C%20I%20have%20a%20data%20project%20in%20mind." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="WhatsApp">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="assets/three.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- i18n ---------------- */
+  var I18N = {
+    en: {
+      "brand.role": "Data Analyst",
+      "nav.services": "Services",
+      "nav.work": "Work",
+      "nav.process": "Process",
+      "nav.about": "About",
+      "nav.contact": "Contact",
+      "nav.cta": "Hire me",
+      "hero.badge": "Data analyst · India & worldwide · 2 slots open",
+      "hero.title1": "Messy data in.",
+      "hero.title2": "Clear decisions out.",
+      "hero.sub": "I'm Nelsan — I build Excel, Power BI and Tableau dashboards, write SQL and Python analysis, and explain what the numbers mean for your business. Fixed scope, fixed price, delivered in days — not weeks.",
+      "hero.cta1": "See my work",
+      "hero.cta2": "Start a project",
+      "hero.meta1": "Replies within 24 hours",
+      "hero.meta2": "India & international clients",
+      "hero.meta3": "NDA-friendly",
+      "chip.precision": "precision at 141 contacts",
+      "chip.orders": "orders analysed",
+      "chip.slots": "project slots open",
+      "stat1": "order lines analysed",
+      "stat2": "delivered orders reviewed",
+      "stat3": "accounts in churn model",
+      "stat4": "end-to-end projects",
+      "services.label": "Services",
+      "services.title": "What I can build for you",
+      "services.desc": "Eight ways I can help — from a one-off dashboard to a monthly reporting retainer. Every project ends with a written summary, not just charts.",
+      "price.from": "starting",
+      "svc1.t": "Excel dashboards",
+      "svc1.d": "KPI cards, PivotTables and slicers — a dashboard your team can refresh without me.",
+      "svc2.t": "Power BI reports",
+      "svc2.d": "Clean data model, DAX measures, drill-through and a refresh-ready report.",
+      "svc3.t": "SQL analysis",
+      "svc3.d": "Joins, aggregates and views for the questions Excel can't answer.",
+      "svc4.t": "Python analysis",
+      "svc4.d": "Cleaning, exploratory analysis and charts with pandas — reusable, commented code.",
+      "svc5.t": "Data cleaning",
+      "svc5.d": "Duplicates, broken dates, inconsistent names — an analysis-ready file with a changes log.",
+      "svc6.t": "Churn analytics",
+      "svc6.d": "Who's about to leave and who to contact first — ranked to your budget, with honest metrics.",
+      "svc7.t": "Tableau dashboards",
+      "svc7.d": "Interactive Tableau workbooks for sales, profit and category performance.",
+      "svc8.t": "Monthly reporting",
+      "svc8.d": "Dashboard refresh plus a one-page \"what changed\" summary every month.",
+      "services.note": "India: INR invoice · International: USD invoice via Wise or Payoneer · Launch pricing for the first 5 clients.",
+      "work.label": "Selected work",
+      "work.title": "Proof, not promises",
+      "work.desc": "Three end-to-end projects on public datasets. The code, assumptions and caveats are all on GitHub — check them before you hire me.",
+      "proj1.t": "A profitable store that was losing money on 304 products",
+      "proj1.d": "Analysed 9,994 order lines. The top 20 loss-making product pairs still generated 16.9% of sales, and higher discounts lined up with lower margins in all 25 matched product/region groups — flagged for pricing review, without claiming causality.",
+      "proj1.m1": "loss-making product pairs",
+      "proj1.m2": "of sales from top 20 losers",
+      "proj1.m3": "discount/margin groups",
+      "proj2.t": "6,534 late deliveries — and the review gap they leave behind",
+      "proj2.d": "Joined five marketplace tables covering 96,470 delivered orders. Late orders averaged 2.27/5 in reviews versus 4.29/5 for on-time orders. Ranked sellers with a 50-delivery minimum so the result was a coaching list, not noise.",
+      "proj2.m1": "late deliveries",
+      "proj2.m2": "late vs on-time review",
+      "proj2.m3": "tables joined in SQLite",
+      "proj3.t": "A churn model built around a real contact budget",
+      "proj3.d": "Compared logistic regression with a random forest on a stratified 1,409-account holdout. At a simulated 141-contact budget, the forest ranked 110 observed churners — 78.0% precision, 2.94× the test-set churn rate.",
+      "proj3.m1": "precision at 141 contacts",
+      "proj3.m2": "baseline churn rate",
+      "proj3.m3": "accounts segmented",
+      "work.viewcode": "View code on GitHub",
+      "process.label": "How it works",
+      "process.title": "Four steps, no surprises",
+      "process.desc": "You don't need to know SQL, DAX or Python. You bring the question and the data; I bring the rest.",
+      "step1.t": "Send the question",
+      "step1.d": "Share your file (or a 20-row sample) and the decision you're trying to make.",
+      "step2.t": "Scope & price",
+      "step2.d": "I confirm definitions, then send a fixed price and a delivery date. No hourly surprises.",
+      "step3.t": "Build & review",
+      "step3.d": "You get a draft to review. Revisions are included within the agreed scope.",
+      "step4.t": "Handover",
+      "step4.d": "Files, written insights, a walkthrough video and one week of questions.",
+      "about.label": "About",
+      "about.title": "Analyst. Builder. Straight talker.",
+      "about.p1": "I'm Nelsan Meher, a computer science graduate from Odisha, India. Most businesses don't have a data problem — they have a \"the answer is somewhere in these fourteen spreadsheets\" problem.",
+      "about.p2": "My work starts with the question, not the tool: which decision changes if this number is right? Then I work in SQL and Python, and put the answer in front of people in Excel, Power BI or Tableau.",
+      "about.p3": "I'm available for freelance projects and full-time data analyst roles — for clients in India and internationally.",
+      "about.badge": "Open to projects",
+      "about.timeline1": "B.Tech, Computer Science (Cyber Security) · SUIT, 2022–2026",
+      "about.timeline2": "Data Analysis program · AccioJob, 2025–2026",
+      "about.timeline3": "Google Cloud Foundations: Data, ML & AI",
+      "about.langlabel": "Languages:",
+      "about.langs": "English, Hindi, Odia",
+      "about.pdf": "Portfolio PDF",
+      "contact.label": "Contact",
+      "contact.title": "Have a spreadsheet and a question?",
+      "contact.desc": "Send me a sample and the decision you're trying to make. You'll get an honest answer within 24 hours — whether I can help, what it costs and how long it will take.",
+      "contact.cta1": "Email me",
+      "contact.cta3": "Message on LinkedIn",
+      "contact.phone": "Phone",
+      "contact.email": "Email",
+      "contact.location": "Location",
+      "contact.note": "India & international clients · NDA available · Payment via platform, bank transfer, Wise or Payoneer.",
+      "footer.tagline": "Data → decisions."
+    },
+    hi: {
+      "brand.role": "डेटा एनालिस्ट",
+      "nav.services": "सेवाएँ",
+      "nav.work": "काम",
+      "nav.process": "तरीका",
+      "nav.about": "परिचय",
+      "nav.contact": "संपर्क",
+      "nav.cta": "हायर करें",
+      "hero.badge": "डेटा एनालिस्ट · भारत और विदेश · 2 स्लॉट खुले",
+      "hero.title1": "बिखरा डेटा अंदर।",
+      "hero.title2": "साफ़ फ़ैसले बाहर।",
+      "hero.sub": "मैं नेल्सन हूँ — Excel, Power BI और Tableau डैशबोर्ड बनाता हूँ, SQL और Python में विश्लेषण करता हूँ, और सीधे शब्दों में बताता हूँ कि numbers आपके बिज़नेस के लिए क्या मतलब रखते हैं। तय स्कोप, तय कीमत, दिनों में डिलीवरी — हफ़्तों में नहीं।",
+      "hero.cta1": "मेरा काम देखें",
+      "hero.cta2": "प्रोजेक्ट शुरू करें",
+      "hero.meta1": "24 घंटे में जवाब",
+      "hero.meta2": "भारत और विदेशी क्लाइंट",
+      "hero.meta3": "NDA के लिए तैयार",
+      "chip.precision": "141 contacts पर precision",
+      "chip.orders": "ऑर्डर का विश्लेषण",
+      "chip.slots": "प्रोजेक्ट स्लॉट खुले",
+      "stat1": "ऑर्डर लाइन्स का विश्लेषण",
+      "stat2": "डिलीवर ऑर्डर की समीक्षा",
+      "stat3": "अकाउंट्स का चर्न मॉडल",
+      "stat4": "एंड-टू-एंड प्रोजेक्ट",
+      "services.label": "सेवाएँ",
+      "services.title": "मैं आपके लिए क्या बना सकता हूँ",
+      "services.desc": "आठ तरीके — एक बार के डैशबोर्ड से लेकर हर महीने की रिपोर्टिंग तक। हर प्रोजेक्ट लिखित insights के साथ खत्म होता है, सिर्फ़ charts से नहीं।",
+      "price.from": "से शुरू",
+      "svc1.t": "Excel डैशबोर्ड",
+      "svc1.d": "KPI cards, PivotTables और slicers — ऐसा डैशबोर्ड जो आपकी टीम खुद refresh कर सके।",
+      "svc2.t": "Power BI रिपोर्ट",
+      "svc2.d": "साफ़ data model, DAX measures, drill-through और refresh-ready रिपोर्ट।",
+      "svc3.t": "SQL विश्लेषण",
+      "svc3.d": "Joins, aggregates और views — उन सवालों के लिए जो Excel में नहीं बनते।",
+      "svc4.t": "Python विश्लेषण",
+      "svc4.d": "pandas से cleaning, exploratory analysis और charts — reusable, commented code के साथ।",
+      "svc5.t": "डेटा क्लीनिंग",
+      "svc5.d": "Duplicates, टूटी dates, अलग spellings — analysis-ready फ़ाइल और changes log।",
+      "svc6.t": "चर्न एनालिटिक्स",
+      "svc6.d": "कौन छोड़ने वाला है और पहले किसे contact करें — आपके budget के हिसाब से ranked list।",
+      "svc7.t": "Tableau डैशबोर्ड",
+      "svc7.d": "Sales, profit और category performance के लिए interactive Tableau workbook।",
+      "svc8.t": "मासिक रिपोर्टिंग",
+      "svc8.d": "हर महीने डैशबोर्ड refresh और एक पेज की \"क्या बदला\" summary — बिना नया scope तय किए।",
+      "services.note": "भारत: INR invoice · विदेश: USD invoice (Wise या Payoneer) · पहले 5 क्लाइंट के लिए launch price.",
+      "work.label": "चुना हुआ काम",
+      "work.title": "वादे नहीं, काम",
+      "work.desc": "पब्लिक डेटासेट्स पर तीन पूरे प्रोजेक्ट। कोड, assumptions और caveats सब GitHub पर हैं — हायर करने से पहले खुद देख लें।",
+      "proj1.t": "कुल मुनाफ़े में छिपे 304 घाटे वाले प्रोडक्ट",
+      "proj1.d": "9,994 ऑर्डर लाइन्स का विश्लेषण। टॉप 20 घाटे वाले product pairs अभी भी 16.9% sales दे रहे थे, और सभी 25 matched product/region groups में ज़्यादा discount के साथ margin कम मिला — इसलिए causality का दावा किए बिना pricing review के लिए flag किया।",
+      "proj1.m1": "घाटे वाले product pairs",
+      "proj1.m2": "बिक्री टॉप 20 losers से",
+      "proj1.m3": "discount/margin समूह",
+      "proj2.t": "6,534 देर से पहुँचे ऑर्डर — और रिव्यू में उनका असर",
+      "proj2.d": "पाँच marketplace tables और 96,470 delivered orders जोड़े। देर से पहुँचे ऑर्डर का average review 2.27/5 था, समय पर पहुँचे का 4.29/5। 50+ deliveries वाले sellers की ranking बनाई ताकि नतीजा coaching list बने, शोर नहीं।",
+      "proj2.m1": "ऑर्डर देर से पहुँचे",
+      "proj2.m2": "देर से vs समय पर रिव्यू",
+      "proj2.m3": "SQLite में जुड़ी tables",
+      "proj3.t": "असली contact budget के हिसाब से बना चर्न मॉडल",
+      "proj3.d": "1,409-account stratified holdout पर logistic regression और random forest की तुलना। 141-contact budget पर forest ने 110 churners पहले पकड़े — 78.0% precision, test-set churn rate का 2.94×।",
+      "proj3.m1": "141 contacts पर precision",
+      "proj3.m2": "बेसलाइन चर्न दर",
+      "proj3.m3": "अकाउंट्स segment किए",
+      "work.viewcode": "GitHub पर कोड देखें",
+      "process.label": "तरीका",
+      "process.title": "चार कदम, कोई झटका नहीं",
+      "process.desc": "आपको SQL, DAX या Python आना ज़रूरी नहीं। आप सवाल और डेटा लाइए; बाकी मैं संभालता हूँ।",
+      "step1.t": "सवाल भेजें",
+      "step1.d": "अपनी फ़ाइल (या 20 पंक्तियों का सैंपल) और वह फ़ैसला भेजें जो आप लेना चाहते हैं।",
+      "step2.t": "स्कोप और कीमत",
+      "step2.d": "मैं definitions तय करता हूँ, फिर तय कीमत और डिलीवरी डेट भेजता हूँ। कोई hourly झटका नहीं।",
+      "step3.t": "बनाएँ और दिखाएँ",
+      "step3.d": "पहले draft आपकी समीक्षा के लिए। तय स्कोप में revisions शामिल हैं।",
+      "step4.t": "हैंडओवर",
+      "step4.d": "फ़ाइलें, लिखित insights, walkthrough वीडियो और एक हफ़्ते तक सवाल पूछने की सुविधा।",
+      "about.label": "परिचय",
+      "about.title": "एनालिस्ट। बिल्डर। सीधी बात।",
+      "about.p1": "मैं नेल्सन मेहर हूँ, ओडिशा से कंप्यूटर साइंस ग्रेजुएट। ज़्यादातर बिज़नेस के पास डेटा की कमी नहीं होती — उनके पास \"जवाब इन चौदह spreadsheets में कहीं है\" वाली समस्या होती है।",
+      "about.p2": "मेरा काम सवाल से शुरू होता है, tool से नहीं: अगर यह number सही है तो कौन-सा फ़ैसला बदलेगा? फिर मैं SQL और Python में काम करता हूँ और जवाब Excel, Power BI या Tableau में लोगों के सामने रखता हूँ।",
+      "about.p3": "मैं freelance प्रोजेक्ट्स और full-time data analyst भूमिकाओं — दोनों के लिए उपलब्ध हूँ, भारत और विदेश के क्लाइंट्स के लिए।",
+      "about.badge": "प्रोजेक्ट के लिए उपलब्ध",
+      "about.timeline1": "B.Tech, कंप्यूटर साइंस (साइबर सिक्योरिटी) · SUIT, 2022–2026",
+      "about.timeline2": "Data Analysis प्रोग्राम · AccioJob, 2025–2026",
+      "about.timeline3": "Google Cloud Foundations: Data, ML & AI",
+      "about.langlabel": "भाषाएँ:",
+      "about.langs": "अंग्रेज़ी, हिंदी, ओड़िया",
+      "about.pdf": "पोर्टफोलियो PDF",
+      "contact.label": "संपर्क",
+      "contact.title": "स्प्रेडशीट है और सवाल भी?",
+      "contact.desc": "फ़ाइल का सैंपल और अपना सवाल भेजें। 24 घंटे में ईमानदार जवाब मिलेगा — मदद कर सकता हूँ या नहीं, कितने में और कितने दिन में।",
+      "contact.cta1": "ईमेल करें",
+      "contact.cta3": "LinkedIn पर मैसेज",
+      "contact.phone": "फ़ोन",
+      "contact.email": "ईमेल",
+      "contact.location": "स्थान",
+      "contact.note": "भारत और विदेशी क्लाइंट · NDA उपलब्ध · भुगतान platform, bank transfer, Wise या Payoneer से।",
+      "footer.tagline": "डेटा से फ़ैसले तक।"
+    }
+  };
+
+  var STORE = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var currentLang = STORE.get("nm_lang");
+  if (currentLang !== "en" && currentLang !== "hi") {
+    currentLang = (navigator.language || "en").toLowerCase().indexOf("hi") === 0 ? "hi" : "en";
+  }
+  var currentCur = STORE.get("nm_cur") === "inr" ? "inr" : "usd";
+
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.en;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(dict, key)) el.textContent = dict[key];
+    });
+    document.documentElement.lang = lang;
+    currentLang = lang;
+    STORE.set("nm_lang", lang);
+    document.querySelectorAll("#langSwitch button").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+
+  function applyCurrency(cur) {
+    currentCur = cur;
+    document.querySelectorAll("[data-inr]").forEach(function (el) {
+      var val = cur === "inr" ? el.getAttribute("data-inr") : el.getAttribute("data-usd");
+      el.textContent = val;
+    });
+    document.documentElement.setAttribute("data-currency", cur);
+    STORE.set("nm_cur", cur);
+    document.querySelectorAll("#currencySwitch button").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-cur") === cur);
+      b.setAttribute("aria-pressed", b.getAttribute("data-cur") === cur ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll("#langSwitch button").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+  });
+  document.querySelectorAll("#currencySwitch button").forEach(function (b) {
+    b.addEventListener("click", function () { applyCurrency(b.getAttribute("data-cur")); });
+  });
+  applyLang(currentLang);
+  applyCurrency(currentCur);
+
+  /* ---------------- Menu ---------------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  function closeMenu() {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open menu");
+    menuBtn.textContent = "☰";
+  }
+  menuBtn.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  navLinks.addEventListener("click", function (e) {
+    if (e.target.closest("a")) closeMenu();
+  });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 980) closeMenu();
+  });
+
+  /* ---------------- Scroll UI ---------------- */
+  var header = document.getElementById("header");
+  var progress = document.getElementById("scrollProgress");
+  var backTop = document.getElementById("backTop");
+  var waFab = document.getElementById("waFab");
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var p = max > 0 ? doc.scrollTop / max : 0;
+    progress.style.transform = "scaleX(" + p + ")";
+    header.classList.toggle("scrolled", doc.scrollTop > 12);
+    backTop.classList.toggle("show", doc.scrollTop > 700);
+    waFab.classList.toggle("show", doc.scrollTop > 500);
+  }
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  backTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+  /* ---------------- Reveal ---------------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    reveals.forEach(function (el) { ro.observe(el); });
+  }
+
+  /* ---------------- Counters ---------------- */
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if (reduce) { el.textContent = target.toLocaleString("en-US"); return; }
+    var start = null, dur = 1500;
+    function step(ts) {
+      if (!start) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased).toLocaleString("en-US");
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduce) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { animateCount(en.target); co.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { co.observe(el); });
+  }
+
+  /* ---------------- Tilt + spotlight ---------------- */
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fine && !reduce) {
+    document.querySelectorAll("[data-tilt]").forEach(function (card) {
+      var strong = card.getAttribute("data-tilt") === "strong";
+      var max = strong ? 7 : 4.5;
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+        card.style.transform = "perspective(900px) rotateX(" + ((0.5 - y) * max).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * max).toFixed(2) + "deg)";
+      });
+      card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+    });
+  }
+
+  /* ---------------- Clock ---------------- */
+  var timeEl = document.getElementById("localTime");
+  function tickClock() {
+    try {
+      var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false });
+      timeEl.textContent = fmt.format(new Date()) + " IST";
+    } catch (e) {
+      timeEl.textContent = "IST";
+    }
+  }
+  tickClock();
+  setInterval(tickClock, 30000);
+
+  /* ---------------- Three.js orb ---------------- */
+  (function initOrb() {
+    var canvas = document.getElementById("orbCanvas");
+    if (!canvas || !window.THREE) return;
+    var panel = document.getElementById("orbPanel");
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    } catch (e) { return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.set(0, 0.4, 8.4);
+
+    var group = new THREE.Group();
+    scene.add(group);
+
+    // glow sprite
+    var gc = document.createElement("canvas");
+    gc.width = gc.height = 256;
+    var g2 = gc.getContext("2d");
+    var grad = g2.createRadialGradient(128, 128, 0, 128, 128, 128);
+    grad.addColorStop(0, "rgba(94,234,212,0.50)");
+    grad.addColorStop(0.35, "rgba(56,189,248,0.18)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    g2.fillStyle = grad;
+    g2.fillRect(0, 0, 256, 256);
+    var glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: new THREE.CanvasTexture(gc), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true
+    }));
+    glow.scale.set(8.5, 8.5, 1);
+    group.add(glow);
+
+    // wireframe icosahedron
+    var ico = new THREE.LineSegments(
+      new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(2.05, 1)),
+      new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.20 })
+    );
+    group.add(ico);
+
+    // particle shell
+    var N = 420;
+    var pos = new Float32Array(N * 3);
+    for (var i = 0; i < N; i++) {
+      var u = Math.random(), v = Math.random();
+      var theta = 2 * Math.PI * u;
+      var phi = Math.acos(2 * v - 1);
+      var rad = 2.3 + Math.random() * 0.85;
+      pos[i * 3] = rad * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = rad * Math.sin(phi) * Math.sin(theta);
+      pos[i * 3 + 2] = rad * Math.cos(phi);
+    }
+    var pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    var points = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      color: 0x7dd3fc, size: 0.035, transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    group.add(points);
+
+    // data bars in a ring
+    var bars = [];
+    var barGeo = new THREE.BoxGeometry(0.09, 1, 0.09);
+    var BC = 28;
+    for (var b = 0; b < BC; b++) {
+      var mat = new THREE.MeshBasicMaterial({
+        color: b % 2 ? 0x5eead4 : 0x60a5fa, transparent: true, opacity: 0.45, depthWrite: false
+      });
+      var bar = new THREE.Mesh(barGeo, mat);
+      var a = (b / BC) * Math.PI * 2;
+      bar.position.set(Math.cos(a) * 3.15, 0, Math.sin(a) * 3.15);
+      bar.rotation.y = -a;
+      bar.userData.phase = b * 0.52;
+      group.add(bar);
+      bars.push(bar);
+    }
+
+    var ring = new THREE.Mesh(
+      new THREE.TorusGeometry(3.15, 0.006, 8, 140),
+      new THREE.MeshBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.22 })
+    );
+    ring.rotation.x = Math.PI / 2;
+    group.add(ring);
+
+    var ring2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.72, 0.005, 8, 120),
+      new THREE.MeshBasicMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.16 })
+    );
+    ring2.rotation.x = Math.PI / 2.4;
+    ring2.rotation.y = Math.PI / 5;
+    group.add(ring2);
+
+    var mx = 0, my = 0, tx = 0, ty = 0;
+    panel.addEventListener("pointermove", function (e) {
+      var r = panel.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+    panel.addEventListener("pointerleave", function () { mx = 0; my = 0; });
+
+    function resize() {
+      var r = panel.getBoundingClientRect();
+      var w = Math.max(1, Math.round(r.width));
+      var h = Math.max(1, Math.round(r.height));
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    var visible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }, { threshold: 0.05 }).observe(panel);
+    }
+
+    var clock = new THREE.Clock();
+    function frame() {
+      requestAnimationFrame(frame);
+      if (!visible) return;
+      var t = clock.getElapsedTime();
+      tx += (mx - tx) * 0.05;
+      ty += (my - ty) * 0.05;
+
+      group.rotation.y = t * 0.12 + tx * 0.45;
+      group.rotation.x = Math.sin(t * 0.24) * 0.07 + ty * 0.28;
+      points.rotation.y = -t * 0.05;
+      ico.rotation.y = -t * 0.08;
+
+      for (var i = 0; i < bars.length; i++) {
+        var s = 0.5 + Math.abs(Math.sin(t * 1.15 + bars[i].userData.phase)) * 1.45;
+        bars[i].scale.y = s;
+        bars[i].position.y = s / 2 - 0.75;
+        bars[i].material.opacity = 0.22 + Math.abs(Math.sin(t * 1.15 + bars[i].userData.phase)) * 0.34;
+      }
+
+      camera.position.x = tx * 0.35;
+      camera.position.y = 0.4 - ty * 0.25;
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    }
+
+    if (reduce) {
+      renderer.render(scene, camera);
+    } else {
+      frame();
+    }
+  })();
+
+  /* ---------------- Year ---------------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
