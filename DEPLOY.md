@@ -1,80 +1,59 @@
-# Portfolio site deploy karna (GitHub Pages)
+# Deploy & update — portfolio
 
-Aapka GitHub username `nelscore` hai. Sabse clean URL ke liye repo ka naam exactly ye rakhein:
+**Live:** https://nelscore.github.io/
+**Repo:** https://github.com/nelscore/nelscore.github.io
 
-```
-nelscore.github.io
-```
+## Deploy
 
-Phir site live hogi: **https://nelscore.github.io**
-
----
-
-## Option A — Web browser se (sabse easy)
-
-1. GitHub pe login karein → **New repository**
-2. Repository name: `nelscore.github.io`
-3. Visibility: **Public** → **Create repository**
-4. **Add file → Upload files**
-5. Is folder se `index.html`, `print-portfolio.html`, aur poora `assets` folder upload karein (`three.min.js` zaroori hai; `nelsan.jpg` jab photo ready ho)
-6. Commit message: `Add portfolio site` → **Commit changes**
-7. **Settings → Pages**
-8. Source: **Deploy from a branch** · Branch: **main** · Folder: **/(root)** → **Save**
-9. 1–2 minute baad **https://nelscore.github.io** kholein
-
----
-
-## Option B — Git command line se
+Push to `main`. GitHub Pages deploys automatically in about 1–2 minutes.
 
 ```bash
 cd C:\Users\omm12\freelance-kit\portfolio-site
-git init
 git add .
-git commit -m "Add portfolio site"
-git branch -M main
-git remote add origin https://github.com/nelscore/nelscore.github.io.git
-git push -u origin main
+git commit -m "Update portfolio"
+git push origin main
 ```
 
-Phir Settings → Pages → Deploy from a branch → `main` / root → Save.
+Check the build:
 
----
+```bash
+gh api repos/nelscore/nelscore.github.io/pages/builds/latest --jq '.status'
+```
 
-## Custom domain (optional, baad mein)
+## Local preview
 
-Domain kharidna ho (₹800–₹1,200/saal) to:
-- Repo → Settings → Pages → Custom domain
-- DNS mein `CNAME` record: `www` → `nelscore.github.io`
-- "Enforce HTTPS" ON
+```bash
+python -m http.server 8080
+# http://127.0.0.1:8080/
+```
 
-Abhi zaroori nahi. `nelscore.github.io` professional lagta hai.
+## Before pushing
 
----
+```bash
+python C:\Users\omm12\profile-system\tools\qa_site.py
+```
 
-## Deploy ke baad checklist
+This checks local links, duplicate IDs, images and EN/HI translation coverage. After the deploy, run:
 
-- [ ] Site mobile pe kholein — menu button kaam kar raha hai?
-- [ ] `EN` / `हिं` toggle aur `₹` / `$` toggle dono kaam kar rahe hain?
-- [ ] Teeno GitHub project links khulte hain?
-- [ ] Email, phone aur WhatsApp buttons sahi khulte hain?
-- [ ] LinkedIn URL sahi hai?
-- [ ] `print-portfolio.html` kholein → `Ctrl+P` → **Save as PDF** — exactly 2 pages mein aa raha hai?
-- [ ] Photo add ki hai? `assets/nelsan.jpg` (square, 800×800+) — nahi to "NM" monogram dikhega.
-- [ ] Page speed: browser DevTools → Lighthouse (optional)
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\Users\omm12\profile-system\tools\check-live.ps1
+```
 
----
+## Editing content
 
-## Site update kaise karein
+- **Text / layout:** `index.html`
+- **Case studies:** `work/olist.html`, `work/subsight.html`, `work/novamart.html`
+- **Resume:** edit `resume.html`, then run `make-resume.ps1`
+- **Portfolio PDF:** edit `portfolio-pdf.html`, then run `make-portfolio-pdf.ps1`
+- **LinkedIn banner:** edit `freelance-kit\brand\linkedin-banner.html`, then run `make-linkedin-banner.ps1`
 
-- Text badalna ho: `index.html` edit karein → GitHub pe file upload/replace → commit → 1 min mein live.
-- Naya project add karna ho: `#work` section mein ek aur `<article class="project">` copy karke content badal dein.
-- Price badalna ho: `price` spans mein **dono** `data-inr` aur `data-usd` values edit karein — warna currency toggle purani price dikhayega.
+Do not edit the PDFs or PNGs directly. Edit the HTML source and regenerate.
 
----
+## Do not
 
-## Kya na karein
+- Add stock photos or someone else's dashboard screenshots.
+- Add fake testimonials or unverified experience.
+- Write "110 of 141 churners" — the correct line is **110 of 374 observed churners in the first 141 contacts**.
+- Present Power BI as a case study; it is a toolkit skill.
 
-- Stock photos ya kisi aur ke dashboard screenshots na daalein.
-- Fake testimonials na likhein.
-- "5+ years experience" na likhein — verification ke waqt awkward hota hai.
-- Client ka real data site pe na daalein.
+Full system: `C:\Users\omm12\profile-system\PROFILE-SYSTEM.md`.
