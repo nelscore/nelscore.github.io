@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelsan Meher — Data Analyst Resume</title>
+<meta name="robots" content="noindex">
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Segoe UI Variable Text", system-ui, Arial, sans-serif;
+    color: #14202b;
+    font-size: 9.1pt;
+    line-height: 1.38;
+    background: #fff;
+  }
+  a { color: #0b6e63; text-decoration: none; }
+  .name {
+    font-size: 25pt;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: #07121b;
+  }
+  .role {
+    margin-top: 4pt;
+    font-size: 10.2pt;
+    font-weight: 650;
+    color: #0b6e63;
+    letter-spacing: 0.01em;
+  }
+  .contact {
+    margin-top: 6pt;
+    font-size: 8.5pt;
+    color: #435363;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3pt 10pt;
+  }
+  .contact span { white-space: nowrap; }
+  .rule {
+    border: 0;
+    border-top: 1.4pt solid #0b6e63;
+    margin: 8pt 0 7pt;
+  }
+  h2 {
+    font-size: 8.3pt;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #0b6e63;
+    margin: 0 0 4pt;
+  }
+  section { margin-bottom: 7pt; }
+  p { color: #2b3a47; }
+  .summary { color: #2b3a47; }
+  .skills { color: #2b3a47; }
+  .skills b { color: #14202b; font-weight: 600; }
+  .project { margin-bottom: 5.5pt; }
+  .project:last-child { margin-bottom: 0; }
+  .proj-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10pt;
+    align-items: baseline;
+  }
+  .proj-title { font-weight: 650; color: #14202b; font-size: 9.5pt; }
+  .proj-link { font-size: 8pt; color: #0b6e63; white-space: nowrap; }
+  .project ul { margin: 2pt 0 0 11pt; }
+  .project li { margin: 0 0 1.5pt; color: #2b3a47; }
+  .project li::marker { color: #0b6e63; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 18pt; }
+  .edu b { color: #14202b; font-weight: 600; }
+  .muted { color: #5b6b7a; }
+  .foot {
+    margin-top: 8pt;
+    padding-top: 5pt;
+    border-top: 0.6pt solid #c9d4dc;
+    font-size: 7.6pt;
+    color: #5b6b7a;
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+  }
+  .now {
+    display: inline-block;
+    margin-top: 5pt;
+    font-size: 8pt;
+    font-weight: 600;
+    color: #0b6e63;
+    background: #e9f7f4;
+    border: 0.6pt solid #b7e6dc;
+    padding: 2pt 6pt;
+    border-radius: 20pt;
+  }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="name">NELSAN MEHER</div>
+    <div class="role">Data Analyst · SQL · Python · Excel · Power BI</div>
+    <div class="contact">
+      <span>Nuapada, Odisha, India</span>
+      <span>+91 78470 39844</span>
+      <span><a href="mailto:nelson.mhr27@gmail.com">nelson.mhr27@gmail.com</a></span>
+      <span><a href="https://nelscore.github.io">nelscore.github.io</a></span>
+      <span><a href="https://www.linkedin.com/in/nelsan-analyst/">linkedin.com/in/nelsan-analyst</a></span>
+      <span><a href="https://github.com/nelscore">github.com/nelscore</a></span>
+    </div>
+    <span class="now">Open to full-time Data Analyst / Business Analyst / MIS roles · 2026</span>
+  </header>
+
+  <hr class="rule">
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">Computer science graduate with three end-to-end analytics case studies in retail pricing, marketplace delivery and customer churn. I define the decision first, validate the data in code, and publish the assumptions and limits next to the finding. Open to entry-level roles in Hyderabad, Bengaluru, Pune or remote.</p>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <p class="skills"><b>SQL</b> (SQLite, joins, CTEs, window functions, views) · <b>Python</b> (pandas, NumPy, scikit-learn, Matplotlib) · <b>Excel</b> (PivotTables, dashboards, KPI reporting) · <b>Power BI</b> (data model, DAX) · <b>Tableau</b> · Git/GitHub · Statistics · Data cleaning · EDA · Data storytelling</p>
+  </section>
+
+  <section>
+    <h2>Selected analytics projects</h2>
+
+    <div class="project">
+      <div class="proj-head">
+        <span class="proj-title">NovaMart — retail pricing review</span>
+        <a class="proj-link" href="https://nelscore.github.io/work/novamart.html">Case study ↗</a>
+      </div>
+      <ul>
+        <li>Analysed <b>9,994 order lines</b> in Excel and Python; Tables lost <b>$17,725</b> on <b>$206,966</b> in sales.</li>
+        <li>Compared the same product and region across discount bands: <b>25 of 174 groups</b> had sales on both sides; <b>25 of 25</b> had a lower margin above a 20% discount.</li>
+        <li>Recommended a 25-case pricing review and a pilot, not a blanket discount cap — the repeated evidence was too thin for a policy.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="proj-head">
+        <span class="proj-title">Olist — late deliveries and customer reviews</span>
+        <a class="proj-link" href="https://nelscore.github.io/work/olist.html">Case study ↗</a>
+      </div>
+      <ul>
+        <li>Joined five marketplace tables with SQL and Python; <b>6,534 of 96,470</b> delivered orders (<b>6.8%</b>) missed the promised date.</li>
+        <li>Late orders averaged <b>2.27/5</b> in reviews vs <b>4.29/5</b> on time; the larger delay sat after carrier handoff (<b>26.20 vs 6.95</b> median days).</li>
+        <li>Built a seller queue with a 50-delivery floor so operations starts with the largest customer impact, not the noisiest rate.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="proj-head">
+        <span class="proj-title">SUBSIGHT 360 — churn targeting at a fixed contact budget</span>
+        <a class="proj-link" href="https://nelscore.github.io/work/subsight.html">Case study ↗</a>
+      </div>
+      <ul>
+        <li>Segmented <b>7,043 accounts</b> in SQLite; compared logistic regression with a random forest on a stratified <b>1,409-account</b> holdout.</li>
+        <li>At a <b>141-contact</b> budget, the forest reached <b>110 observed churners</b> at <b>78.0% precision</b> and <b>2.94×</b> the test-set churn rate.</li>
+        <li>Published a model card, budget curve and limitations; the five-churner edge over logistic regression needs a later cohort to decide.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience &amp; education</h2>
+    <div class="two-col">
+      <div class="edu"><b>Data Analyst Intern</b><br>AccioJob · Sep 2025 – Apr 2026<br><span class="muted">SQL, Excel, Python and statistics; three capstone case studies.</span></div>
+      <div class="edu"><b>B.Tech, Computer Science (Cyber Security)</b><br>Sambalpur University Institute of Information Technology · 2022–2026<br><span class="muted">Google Cloud Computing Foundations: Data, ML &amp; AI</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Languages</h2>
+    <p>English (professional) · Hindi (native) · Odia (native)</p>
+  </section>
+
+  <div class="foot">
+    <span>Portfolio: <b>nelscore.github.io</b> · All three case studies are reproducible, with tests and CI.</span>
+    <span>Last updated: December 2026</span>
+  </div>
+</body>
+</html>

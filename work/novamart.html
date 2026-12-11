@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaMart: which table discounts deserve a pricing review? — Nelsan Meher</title>
+<meta name="description" content="An Excel and Python pricing case study on 9,994 retail order lines: $17,725 lost on Tables, and 25 matched product-region groups that justify a review.">
+<link rel="canonical" href="https://nelscore.github.io/work/novamart.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nelsan Meher — Data Analyst">
+<meta property="og:title" content="NovaMart: which table discounts deserve a pricing review?">
+<meta property="og:description" content="$17,725 lost on Tables, and 25 matched product-region groups that justify a review before a blanket discount cap.">
+<meta property="og:url" content="https://nelscore.github.io/work/novamart.html">
+<meta property="og:image" content="https://nelscore.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NovaMart: which table discounts deserve a pricing review?">
+<meta name="twitter:description" content="$17,725 lost on Tables, and 25 matched product-region groups that justify a review before a blanket discount cap.">
+<meta name="twitter:image" content="https://nelscore.github.io/assets/og-image.png">
+<meta name="author" content="Nelsan Meher">
+<link rel="stylesheet" href="case-study.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "NovaMart: which table discounts deserve a pricing review?",
+  "description": "An Excel and Python pricing case study on 9,994 retail order lines.",
+  "author": {"@type": "Person", "name": "Nelsan Meher", "url": "https://nelscore.github.io"},
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": "https://nelscore.github.io/work/novamart.html",
+  "image": "https://nelscore.github.io/work/img/novamart-margin.png"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../index.html" aria-label="Nelsan Meher — portfolio">
+      <span class="brand-mark" aria-hidden="true">NM</span>
+      <span class="brand-text"><strong>Nelsan Meher</strong><small>Data Analyst</small></span>
+    </a>
+    <nav class="head-nav" aria-label="Case study navigation">
+      <a href="../index.html#work">All work</a>
+      <a href="../index.html#about">About</a>
+      <a href="https://github.com/nelscore/novamart-retail-business-performance-analytics" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/nelsan-analyst/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="nav-cta" href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap case-hero">
+    <p class="eyebrow">Case study 01 · Retail pricing</p>
+    <h1>Which table discounts deserve a pricing review?</h1>
+    <p class="deck">A fictional retailer was losing money on Tables. The easy answer was a blanket discount cap. I checked whether the data could support that — and built a narrower, defensible review list instead.</p>
+    <div class="meta-row">
+      <span class="tag tag-live">Excel · PivotTables</span>
+      <span class="tag">Python · standard library</span>
+      <span class="tag">9,994 order lines</span>
+      <a class="btn btn-primary" href="https://github.com/nelscore/novamart-retail-business-performance-analytics" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="../index.html#work">All case studies</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><b>$17,725</b><span>lost on Tables across four years</span></div>
+      <div class="metric"><b>25 of 174</b><span>product-region groups with sales on both sides of the cutoff</span></div>
+      <div class="metric"><b>25 / 25</b><span>matched groups had a lower margin above 20% discount</span></div>
+    </div>
+  </section>
+
+  <figure class="wrap figure">
+    <img src="img/novamart-margin.png" alt="Profit margin by discount band for NovaMart Tables" width="1200" height="600">
+    <figcaption>Profit margin by discount band. The chart is generated from the published aggregates; the underlying matched comparison is a separate CSV.</figcaption>
+  </figure>
+
+  <section class="wrap prose">
+    <h2>The question</h2>
+    <p>NovaMart is a fictional US retailer based on Tableau's <a href="https://public.tableau.com/app/resources/sample-data" target="_blank" rel="noopener">Sample Superstore</a>. The business earned <strong>$286,397</strong> on <strong>$2.30M</strong> in sales overall. Furniture earned a 2.49% margin. Inside Furniture, Chairs earned <strong>$26,590</strong> while Tables lost <strong>$17,725</strong> — a specific enough gap to start a pricing review.</p>
+    <p>The useful question is not "are discounts bad?" It is: <strong>which Table discounts have enough comparable evidence to justify a review?</strong></p>
+
+    <div class="glance">
+      <div><small>Data</small><span>9,994 order lines · 5,009 orders · 793 customers · 2014–2017</span></div>
+      <div><small>Output</small><span>22-sheet Excel workbook · matched comparison · QA report · case-study PDF</span></div>
+      <div><small>Timeline</small><span>September → December 2026</span></div>
+      <div><small>Status</small><span>Maintained — output tests + CI on every push</span></div>
+    </div>
+
+    <h2>What the data says</h2>
+    <p>Among Tables, the 72 lines sold at full price earned <strong>$13,276</strong>. The 129 lines discounted above 20% through 40% lost <strong>$19,590</strong>. Those totals mix items and regions, so they cannot tell us whether the same item behaved differently.</p>
+    <p>The follow-up compares the <strong>same product ID, product name and region</strong> wherever there were sales on both sides of a 20% discount. For each side, margin is total profit divided by total sales.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Product-region groups with both discount levels</td><td class="num">25 of 174</td></tr>
+          <tr><td>Table order lines covered by those groups</td><td class="num">72 of 319 (22.6%)</td></tr>
+          <tr><td>Matched groups with a lower margin above 20% discount</td><td class="num good">25 of 25</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>For example, the Chromcraft Bull-Nose conference table top in Central earned <strong>$111.10</strong> on $653.55 of sales in the lower band (one line). In the higher band it lost <strong>$270.13</strong> on $1,176.39 of sales (three lines) — a margin change from <strong>17.00% to −22.96%</strong>. The small counts are exactly why this item belongs on a review list before anyone changes its price.</p>
+
+    <div class="callout warn"><b>Evidence check.</b> Filter the comparison to groups with at least two lines in each band and only <strong>two of the 25 groups</strong> remain. Requiring three lines leaves <strong>zero</strong>. The 25 groups are a strong way to select cases to inspect; they are not enough to justify a blanket rule.</div>
+
+    <h2>The decision</h2>
+    <p>Review these <strong>25 combinations first</strong>. For a prospective pilot, compare existing pricing with a revised discount limit on eligible quotes, then track <strong>total profit, units and quote-to-order conversion</strong>. The sample contains completed sales only. Lost quotes, demand after a price change and the reason a discount was offered are unavailable. The other <strong>149 groups</strong> lack sales on both sides of the cutoff.</p>
+
+    <h2>One counting decision that changes the answer</h2>
+    <p>32 product IDs each appear under two names. Preserving the ID/name pair gives <strong>304 loss-making groups out of 1,894</strong>. Combining by ID gives <strong>299 out of 1,862</strong>. Both use recorded profit across all four years. The earlier count of 306 included two break-even groups because of floating-point rounding; the reconciliation sums the original decimal values before classifying a loss.</p>
+
+    <h2>How I validated it</h2>
+    <ul>
+      <li>Row, column, revenue, profit, order, customer, unit and AOV totals reconcile to the source: <strong>all PASS</strong> in <a href="https://github.com/nelscore/novamart-retail-business-performance-analytics/blob/main/05_Documentation/21_final_QA_validation.csv" target="_blank" rel="noopener">21_final_QA_validation.csv</a>.</li>
+      <li>The workbook contains <strong>22 sheets</strong>; no returns are fabricated.</li>
+      <li>Product totals are checked against both exports by <a href="https://github.com/nelscore/novamart-retail-business-performance-analytics/blob/main/05_Documentation/check_product_metrics.py" target="_blank" rel="noopener">check_product_metrics.py</a>.</li>
+      <li>Output tests run in CI on every push.</li>
+      <li>The cleaned CSV's discount-band labels were normalised from the numeric <code>Discount</code> column so the published tables no longer contain a mis-encoded dash.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Completed sales only: lost quotes and post-price-change demand are unobserved.</li>
+      <li>Matched groups are thin: two groups have at least two lines on each side; none have three.</li>
+      <li>The sample is a teaching dataset, not a live pricing system.</li>
+      <li>Next: a quote-level pilot with conversion and margin guardrails; extend the comparison to customer segment and region interactions.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <p>From the repository root, run these Python 3 scripts. They use the standard library and the included cleaned order lines.</p>
+    <pre><code>python 02_Data/normalize_discount_bands.py
+python 05_Documentation/check_product_metrics.py
+python 03_Analysis/table_discounts.py
+python 03_Analysis/compare_table_margins.py
+python 03_Analysis/make_charts.py
+python -m unittest discover -s tests -v</code></pre>
+    <p>In Excel, open <strong>18_Dashboard</strong> for the overall figures and <strong>20_Product Dashboard</strong> for product detail. The workbook uses saved summary tables and charts. The matched comparison is published separately as <a href="https://github.com/nelscore/novamart-retail-business-performance-analytics/blob/main/03_Analysis/matched_table_margins.csv" target="_blank" rel="noopener">matched_table_margins.csv</a>.</p>
+
+    <div class="case-cta">
+      <div>
+        <h2>Want a pricing answer you can defend?</h2>
+        <p>I am open to full-time Data Analyst roles and a small number of freelance projects.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:nelson.mhr27@gmail.com?subject=NovaMart%20case%20study">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/nelsan-analyst/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap next-case">
+    <h2>Next case study</h2>
+    <div class="next-grid">
+      <a class="next-card" href="olist.html">
+        <small>02 · Marketplace operations</small>
+        <b>6,534 late deliveries — and the review gap</b>
+        <span>96,470 delivered orders · 2.27 vs 4.29 review score</span>
+      </a>
+      <a class="next-card" href="subsight.html">
+        <small>03 · Customer retention</small>
+        <b>A churn model built around a real contact budget</b>
+        <span>110 churners found in 141 contacts · 78.0% precision</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <div><b>Data → decisions.</b> © 2026 Nelsan Meher</div>
+    <div>
+      <a href="../index.html">Portfolio</a>
+      <a href="../Nelsan-Meher-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/nelscore" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/nelsan-analyst/" target="_blank" rel="noopener me">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

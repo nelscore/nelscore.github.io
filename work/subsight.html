@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBSIGHT 360: churn targeting on a 10% contact budget — Nelsan Meher</title>
+<meta name="description" content="A churn case study on 7,043 telco accounts: a ranked retention queue that reaches 110 observed churners in 141 contacts at 78.0% precision.">
+<link rel="canonical" href="https://nelscore.github.io/work/subsight.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nelsan Meher — Data Analyst">
+<meta property="og:title" content="SUBSIGHT 360: churn targeting on a 10% contact budget">
+<meta property="og:description" content="110 churners reached in 141 contacts at 78.0% precision — a ranked retention queue with a held-out evaluation.">
+<meta property="og:url" content="https://nelscore.github.io/work/subsight.html">
+<meta property="og:image" content="https://nelscore.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SUBSIGHT 360: churn targeting on a 10% contact budget">
+<meta name="twitter:description" content="110 churners reached in 141 contacts at 78.0% precision — a ranked retention queue with a held-out evaluation.">
+<meta name="twitter:image" content="https://nelscore.github.io/assets/og-image.png">
+<meta name="author" content="Nelsan Meher">
+<link rel="stylesheet" href="case-study.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SUBSIGHT 360: a churn model built around a real contact budget",
+  "description": "A churn case study on 7,043 telco accounts with a held-out contact-budget evaluation.",
+  "author": {"@type": "Person", "name": "Nelsan Meher", "url": "https://nelscore.github.io"},
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-11",
+  "mainEntityOfPage": "https://nelscore.github.io/work/subsight.html",
+  "image": "https://nelscore.github.io/work/img/subsight-outreach.png"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../index.html" aria-label="Nelsan Meher — portfolio">
+      <span class="brand-mark" aria-hidden="true">NM</span>
+      <span class="brand-text"><strong>Nelsan Meher</strong><small>Data Analyst</small></span>
+    </a>
+    <nav class="head-nav" aria-label="Case study navigation">
+      <a href="../index.html#work">All work</a>
+      <a href="../index.html#about">About</a>
+      <a href="https://github.com/nelscore/subsight-360-customer-churn" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/nelsan-analyst/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="nav-cta" href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap case-hero">
+    <p class="eyebrow">Case study 03 · Customer retention</p>
+    <h1>A churn model built around a real contact budget</h1>
+    <p class="deck">A retention team cannot call every account. I compared two models on a held-out set and built the output around the constraint that matters: a fixed number of contacts, ranked so the first calls reach the most likely churners.</p>
+    <div class="meta-row">
+      <span class="tag tag-live">Python · scikit-learn</span>
+      <span class="tag">SQL · SQLite</span>
+      <span class="tag">1,409 held-out accounts</span>
+      <a class="btn btn-primary" href="https://github.com/nelscore/subsight-360-customer-churn" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="../index.html#work">All case studies</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><b>110</b><span>observed churners in the first 141 contacts</span></div>
+      <div class="metric"><b>78.0%</b><span>precision in the queue vs 26.5% baseline churn</span></div>
+      <div class="metric"><b>2.94×</b><span>lift over the test-set churn rate</span></div>
+    </div>
+  </section>
+
+  <figure class="wrap figure">
+    <img src="img/subsight-outreach.png" alt="Cumulative churn captured as contact capacity expands" width="1200" height="600">
+    <figcaption>Cumulative churn captured as contact capacity expands. The first 141 contacts are the 10% budget; the curve shows what another 141 calls add.</figcaption>
+  </figure>
+
+  <section class="wrap prose">
+    <h2>The question</h2>
+    <p>If a retention team could contact only one in ten accounts, how many observed churners would its ranking reach? A churn probability on its own is not a decision. The useful output is a queue that matches the team's actual capacity.</p>
+
+    <div class="glance">
+      <div><small>Data</small><span>7,043 telco accounts · 1,409 held-out accounts · 374 held-out churners</span></div>
+      <div><small>Output</small><span>Model comparison · contact-budget curve · segment table · model card</span></div>
+      <div><small>Timeline</small><span>December 2026 rebuild</span></div>
+      <div><small>Status</small><span>Maintained — output tests + CI on every push</span></div>
+    </div>
+
+    <h2>The decision</h2>
+    <p>Use a ranked retention queue rather than a single churn probability cutoff. At the same <strong>141-contact</strong> capacity, the random forest reaches <strong>110</strong> observed churners and the logistic model reaches <strong>105</strong>. A random queue of 141 would contain about <strong>37</strong> churners on average.</p>
+    <p>The forest queue represents <strong>$11,436.20</strong> in monthly charges; the logistic queue represents <strong>$11,599.65</strong>. That is billing exposure in a historical sample, not expected savings. A prospective test would randomly assign eligible accounts to contact and holdout groups, then measure incremental retention and margin after contact costs.</p>
+    <div class="callout"><b>Bottom line.</b> The first 141 calls are a prioritisation list. The model does not prove that calling an account will retain it.</div>
+
+    <h2>What if the team can double its calls?</h2>
+    <p>Expanding the forest queue from 141 to <strong>282</strong> contacts reaches <strong>189</strong> observed churners instead of 110. The extra 141 calls add <strong>79</strong> observed churners — 56.0% of the additional queue. The first 141 had 78.0% precision; the wider queue reaches roughly half of all 374 observed churners, but the incremental contacts are less concentrated.</p>
+    <p>To choose a budget, the team needs two operational numbers: how much outreach actually changes retention, and what each call costs. Neither is in this dataset.</p>
+
+    <h2>Why the denominator matters</h2>
+    <p>Across all 7,043 accounts, <strong>42.7%</strong> of month-to-month subscribers churned (1,655 of 3,875), compared with <strong>26.5%</strong> overall. That segment is a reasonable place to investigate the customer experience. Contract length alone cannot establish whether switching plans would prevent churn.</p>
+
+    <h2>Model card</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Task</td><td>Binary churn classification, used as a ranking score</td></tr>
+          <tr><td>Split</td><td>Stratified 80/20 holdout (<code>random_state=42</code>)</td></tr>
+          <tr><td>Features</td><td>All columns except <code>customerID</code> and <code>Churn</code></td></tr>
+          <tr><td>Missing values</td><td>11 blank <code>TotalCharges</code> imputed with the training median</td></tr>
+          <tr><td>Preprocessing</td><td>Numeric median imputation + standardisation; categorical one-hot encoding inside each pipeline</td></tr>
+          <tr><td>Models</td><td>Logistic regression (<code>max_iter=2000</code>) · random forest (200 trees, <code>min_samples_leaf=8</code>)</td></tr>
+          <tr><td>Test set</td><td>1,409 accounts · 374 observed churners · 26.5% prevalence</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Held-out result at 10% capacity</th><th>Logistic</th><th>Random forest</th></tr></thead>
+        <tbody>
+          <tr><td>Accounts contacted</td><td class="num">141</td><td class="num">141</td></tr>
+          <tr><td>Observed churners in the queue</td><td class="num">105</td><td class="num good">110</td></tr>
+          <tr><td>Precision in the queue</td><td class="num">74.5%</td><td class="num good">78.0%</td></tr>
+          <tr><td>Share of held-out churners reached</td><td class="num">28.1%</td><td class="num good">29.4%</td></tr>
+          <tr><td>Average precision</td><td class="num">0.634</td><td class="num good">0.652</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How I validated it</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Accounts in the input</td><td class="num">7,043 unique</td></tr>
+          <tr><td>Held-out accounts / churners</td><td class="num">1,409 / 374</td></tr>
+          <tr><td>Queue at 10%</td><td class="num">141</td></tr>
+          <tr><td>Blank <code>TotalCharges</code> imputed</td><td class="num">11</td></tr>
+          <tr><td>Label / ID leakage</td><td class="num good">Excluded</td></tr>
+          <tr><td>Output tests</td><td class="num good">Pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>The sample is historical; there is no churn-event timeline for a forward-looking validation.</li>
+      <li>The result is predictive, not causal. Contacting an account may not change its retention.</li>
+      <li>The 10% contact budget is a scenario assumption, not a measured operational capacity.</li>
+      <li>The forest's five-churner edge over logistic regression is small; a later-cohort test should decide the model.</li>
+      <li>Next: time-based validation, a cost-sensitive threshold and a randomised contact/holdout pilot.</li>
+    </ul>
+
+    <h2>Reproduce it</h2>
+    <p>The input is the <a href="https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv" target="_blank" rel="noopener">IBM Telco Customer Churn sample</a>. Run:</p>
+    <pre><code>python -m pip install -r requirements.txt
+python analyze.py /path/to/Telco-Customer-Churn.csv
+python -m unittest discover -s tests -v</code></pre>
+    <p>The script regenerates the aggregate CSVs and the chart. The earlier 859-account estimate had no published scoring code or threshold and is excluded from these results.</p>
+
+    <div class="case-cta">
+      <div>
+        <h2>Want a model tied to a real decision?</h2>
+        <p>I am open to full-time Data Analyst roles and a small number of freelance projects.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:nelson.mhr27@gmail.com?subject=SUBSIGHT%20case%20study">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/nelsan-analyst/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap next-case">
+    <h2>Next case study</h2>
+    <div class="next-grid">
+      <a class="next-card" href="novamart.html">
+        <small>01 · Retail pricing</small>
+        <b>Which table discounts deserve a pricing review?</b>
+        <span>25 matched product-region groups · $17,725 loss</span>
+      </a>
+      <a class="next-card" href="olist.html">
+        <small>02 · Marketplace operations</small>
+        <b>6,534 late deliveries — and the review gap</b>
+        <span>96,470 delivered orders · 2.27 vs 4.29 review score</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot">
+    <div><b>Data → decisions.</b> © 2026 Nelsan Meher</div>
+    <div>
+      <a href="../index.html">Portfolio</a>
+      <a href="../Nelsan-Meher-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/nelscore" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://www.linkedin.com/in/nelsan-analyst/" target="_blank" rel="noopener me">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
