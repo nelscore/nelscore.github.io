@@ -89,7 +89,7 @@
       <div><small>Data</small><span>99,441 marketplace orders · 96,470 delivered with both dates · 9 source files</span></div>
       <div><small>Output</small><span>10 dashboard views · Power BI · Excel · risk backtests</span></div>
       <div><small>Timeline</small><span>December 2026 rebuild</span></div>
-      <div><small>Status</small><span>Automated reconciliation and container tests</span></div>
+      <div><small>Status</small><span>17 Power BI interaction checks · Docker on hosted Ubuntu</span></div>
     </div>
 
     <h2>The decision</h2>
@@ -132,6 +132,9 @@
       <li>A prospective pilot would need new shipment data and an untreated comparison group.</li>
     </ul>
 
+    <h2>What I verified</h2>
+    <p>In Power BI Desktop, I checked 14 DAX results against SQL and tested 17 interactions across five report pages. Drilling into Alagoas returned 397 deliveries with a 21.41% late rate. The São Paulo demo role returned 40,494 orders and excluded every other state.</p>
+    <p>The workbook source and PivotTable cache matched 10,008 values against the CSV. The Power Query transformation ran in Power BI. Native Excel refresh and PivotChart execution remain unverified. <a href="https://github.com/nelscore/olist-sales-and-delivery/blob/main/VALIDATION.md">See test results and limitations</a>.</p>
     <h2>Reproduce the analysis</h2>
 <p>Use the <a href="https://github.com/nelscore/olist-sales-and-delivery">project repository</a> and a dedicated PostgreSQL 16 database. The refresh checks the nine files from <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist on Kaggle</a> (CC BY-NC-SA 4.0) and exports historical reporting tables.</p>
 <pre><code>python -m pip install -r platform.txt
